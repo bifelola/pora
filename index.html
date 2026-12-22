@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f6fb">
 <meta name="description" content="Пора — время выхода из дома и расписание транспорта. Королёв и Мытищи.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://tile.openstreetmap.org; connect-src 'self' https://routing.api.2gis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js; worker-src blob:; child-src blob:; style-src 'unsafe-inline'; img-src data: blob: https://tiles.openfreemap.org https://tile.openstreetmap.org; connect-src 'self' https://tiles.openfreemap.org https://routing.api.2gis.com; base-uri 'none'; form-action 'none'">
 <title>Пора — Королёв и Мытищи</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE5IiBmaWxsPSIjNjA0MmVkIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTYgNDVWMjhhMTIgMTIgMCAwIDEgMTItMTJoMTFhOSA5IDAgMCAxIDAgMThoLTciLz48cGF0aCBkPSJNMzIgMzRoOWE3IDcgMCAwIDEgNyA3djUiLz48L2c+PGNpcmNsZSBjeD0iMTYiIGN5PSI0NyIgcj0iNyIgc3Ryb2tlPSIjNjA0MmVkIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IiNhN2ZiY2UiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjQ3IiByPSI1IiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==">
 <style>*{box-sizing:border-box}
@@ -260,6 +260,51 @@ nav button{font-size:.76rem}.tableHead,.tripRow{grid-template-columns:.85fr 1fr 
 }
 @media(min-width:380px) and (max-width:520px){.sync:has(svg+span) span{display:inline;font-size:.81rem}#clock span{display:none}.bar{gap:7px}.user{gap:9px}.sync{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#map{height:clamp(390px,34vw,500px);background:#f2f2eb;--route:#1376f3}
+#map [hidden]{display:none!important}
+#map.loadingCity:after{content:"Загрузка карты…";position:absolute;left:50%;bottom:52px;transform:translateX(-50%);background:#fff;color:#405047;border-radius:20px;padding:7px 14px;box-shadow:0 2px 9px #19334d22;font-size:13px;pointer-events:none}
+#city,.cityStops,#city .maplibregl-canvas-container,#city canvas{position:absolute;inset:0;width:100%;height:100%}
+#city{overflow:hidden;touch-action:none;cursor:grab}
+#city canvas{outline:none;touch-action:none}
+#city:active{cursor:grabbing}
+.cityStops{pointer-events:none}
+.cityStops button{pointer-events:auto}
+#city .maplibregl-control-container,#city .maplibregl-canary{display:none}
+#map .layers,#map .zoom,#map .roadbar,.mapTools button{box-shadow:0 2px 6px #21334520,0 6px 21px #21334512;border:1px solid #2637490c}
+#map .layers button.on{background:#e2f5df;color:#177340}
+#map .layers button:not(.on):hover,.mapTools button:hover{background:#f3f6f7}
+.mapTools{position:absolute;top:17px;right:17px;display:flex;gap:8px;z-index:3}
+.mapTools button{background:white;border-radius:12px;width:40px;height:40px;font-size:15px}
+#map .mapPin{z-index:2}
+#map .mapPin span:before{background:#16a460}
+#map .mapPin.end span:before{background:#ef5345}
+#map .stopdot:after{border-color:var(--route);height:7px;width:7px}
+#map .stopdot:hover:after,#map .stopdot:focus-visible:after{height:11px;width:11px}
+#map .mapBadge{background:var(--route);border-radius:11px;z-index:1;transform:translate(-50%,-137%)}
+#map .mapBadge .badge{background:none;color:white}
+#map .zoom,#map .roadbar,#map .layers{z-index:3}
+#map #attribution{font-size:11px;right:0;bottom:0;background:#ffffffed;color:#3b4b55;z-index:3;text-align:right;padding:2px 5px}
+#map #attribution a{color:#284f69}
+#map .roadbar{bottom:26px}
+#map.big{position:fixed;inset:0;height:100dvh;width:100%;z-index:15;border-radius:0}
+body.wideMap{overflow:hidden}
+#map.big .mapTools,#map.big .layers{top:calc(16px + env(safe-area-inset-top))}
+#map.big #attribution{bottom:env(safe-area-inset-bottom)}
+#map.big .roadbar{bottom:calc(30px + env(safe-area-inset-bottom))}
+#map.big #expandMap svg{transform:rotate(180deg)}
+#map.big #expandMap svg path{d:path("M9 3v6H3m12-6v6h6M3 15h6v6m12-6h-6v6")}
+#map .tile{filter:saturate(.81) brightness(1.025)}
+@media(max-width:760px){
+ #map{height:clamp(330px,49dvh,440px)}
+ .mapTools{right:10px;top:12px;gap:5px}
+ .mapTools button{width:36px;height:36px;border-radius:11px}
+ #map .layers{left:10px;top:12px}
+ #map .layers button{font-size:13px;padding:7px 10px}
+ #map #attribution{font-size:10px;line-height:1.26;max-width:100%}
+ #map .roadbar{bottom:34px}
+ #map.big .roadbar{bottom:calc(36px + env(safe-area-inset-bottom))}
+}
+
 </style>
 </head>
 <body>
@@ -488,8 +533,180 @@ function diagramBackground(){
  return '<g><rect x="-2000" y="-1500" width="5000" height="4000" fill="#f3f5fa"/>'+cityBlocks+'<g fill="#c6e9d5">'+forests.map(s=>'<path d="'+s+'"/>').join('')+'</g><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round">'+roads+'</g><g fill="none"><path d="'+water+'" stroke="#a3d8fb" stroke-width="9"/><path d="'+rail+'" stroke="#b7bccf" stroke-width="4"/><path d="'+rail+'" stroke="white" stroke-width="2.5" stroke-dasharray="6 4"/><path d="'+highway+'" stroke="#f1d3a9" stroke-width="13"/><path d="'+highway+'" stroke="#fff1d2" stroke-width="9"/><path d="'+highway+'" stroke="#fff" stroke-width="1.5"/><path d="M336 288c-27-4-38 0-27 21s33-31 41-9 37 3 19-9-38-4-33-3" stroke="#fff1d2" stroke-width="6"/></g><g font-family="Arial,sans-serif" text-anchor="middle" fill="#5b647e" paint-order="stroke" stroke="#f5f7fb" stroke-width="4"><g font-size="26" font-weight="700"><text x="206" y="283">Мытищи</text><text x="584" y="262">Королёв</text></g><g fill="#7e88a2" font-size="15" font-weight="500"><text x="565" y="75">Юбилейный</text><text x="213" y="97">Леонидовка</text><text x="644" y="116">Болшево</text><text transform="translate(359 101) rotate(-83)" font-size="12">Ярославское ш.</text><text x="478" y="95">Подлипки</text><text transform="translate(778 302) rotate(78)" font-size="12">пр-т Космонавтов</text></g><g fill="#538c70" stroke="none" font-size="15" font-style="italic"><text x="448" y="361">Лосиный Остров</text></g></g><g fill="#77b998">'+[[423,326],[445,321],[462,337],[477,329],[732,37],[755,52],[254,34],[269,49],[241,38]].map(([x,y])=>'<path transform="translate('+x+' '+y+')" d="M0-8L-5 1h2l-4 5h14L3 1h2Z"/>').join('')+'</g></g>'
 }
 const bgSVG=diagramBackground();
+// The web map is independent of route calculation and saved trips.
+let activeCity, cityAssets, cityMode=true, cityUnavailable=false;
+const cityHome=i=>[STOPS[i][2],STOPS[i][1]];
+function cityStyle(style){
+ const ink='#5d656d';
+ for(const layer of style.layers){
+  const src=layer['source-layer'], p=layer.paint ||= {}, l=layer.layout ||= {};
+  if(layer.type==='background')p['background-color']='#f6f5ee';
+  if(layer.type==='fill'){
+   if(src==='water')p['fill-color']='#9edafa';
+   if(src==='building'){
+    p['fill-color']='#dcd7cd';p['fill-outline-color']='#c9c4ba';
+   }
+   if(src==='park'||src==='landcover'&&/wood|forest|grass|park|scrub/.test(layer.id))p['fill-color']='#afe2a4';
+   if(src==='landuse'&&/residential/.test(layer.id))p['fill-color']='#f2f1e9';
+  }
+  if(src==='transportation'&&layer.type==='line'&&!/case|casing|rail|tunnel|outline|path|track|bridge.*shadow/i.test(layer.id)){
+   if(/motorway|trunk|primary/.test(layer.id))p['line-color']='#ffda78';
+   else if(/secondary|tertiary/.test(layer.id))p['line-color']='#ffedb2';
+  }
+  if(layer.type==='symbol'&&l['text-field']&&['transportation_name','place','poi','park','water_name'].includes(src)){
+   l['text-field']=['coalesce',['get','name:ru'],['get','name'],['get','name:latin'],''];
+   if(src==='transportation_name'&&/shield|ref|motorway.*number/i.test(layer.id))l['text-field']=['get','ref'];
+   if(src==='transportation_name'||src==='place'){
+    p['text-color']=ink;p['text-halo-color']='rgba(255,255,255,0.94)';p['text-halo-width']=1.5;
+   }
+  }
+ }
+ const buildings=style.layers.find(l=>l['source-layer']==='building'&&l.type==='fill');
+ if(buildings&&!style.layers.some(l=>l.type==='fill-extrusion')){
+  const k=style.layers.findIndex(l=>l.type==='symbol');
+  style.layers.splice(k<0?style.layers.length:k,0,{id:'pora-houses',source:buildings.source,'source-layer':'building',
+   type:'fill-extrusion',minzoom:14.5,paint:{'fill-extrusion-color':'#eeebe2','fill-extrusion-opacity':0.92,
+    'fill-extrusion-height':['interpolate',['linear'],['zoom'],14.5,0,16,['min',85,['to-number',['get','render_height'],8]]] }});
+ }
+ return style;
+}
+function loadCity(){
+ if(cityAssets)return cityAssets;
+ const script=new Promise((ok,fail)=>{
+  if(window.maplibregl)return ok();
+  const el=document.createElement('script');
+  el.src='https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js';
+  el.onload=ok;el.onerror=fail;document.head.append(el);
+ });
+ const style=fetch('https://tiles.openfreemap.org/styles/liberty',{credentials:'omit'}).then(r=>{
+  if(!r.ok)throw Error('map style');return r.json()
+ }).then(cityStyle);
+ return cityAssets=Promise.all([script,style]).then(([,s])=>s).catch(err=>{cityAssets=null;throw err});
+}
+function releaseMap(){
+ if(ro)ro.disconnect();
+ if(activeCity){const old=activeCity;activeCity=null;old.dispose()}
+ document.body.classList.remove('wideMap');
+}
+function activateCity(){
+ const box=$('#city'),frame=$('#map'),panel=$('#canvas');
+ if(!box||!cityMode||cityUnavailable)return;
+ let map,ready=false,timeout,watch,three=false,buttons=[],lastWidth=0;
+ const ids=Array.from({length:Math.abs(c.a-c.b)+1},(_,j)=>c.a+j*Math.sign(c.b-c.a));
+ const points=ids.map(cityHome);
+ const live=()=>box.isConnected&&activeCity===session;
+ const dispose=()=>{clearTimeout(timeout);watch?.disconnect();if(map)map.remove();box.replaceChildren();box.hidden=true;panel.hidden=false;frame.classList.remove('vector','loadingCity');$('#tiltMap')?.setAttribute('hidden','')};
+ const fail=()=>{
+  if(!live()||ready)return;
+  activeCity=null;dispose();cityUnavailable=true;setLayer(true);
+ };
+ function fit(duration=0){
+  if(!map)return;
+  let bounds=new maplibregl.LngLatBounds();points.forEach(pt=>bounds.extend(pt));
+  const small=box.clientWidth<540;
+  map.fitBounds(bounds,{padding:{top:small?86:100,right:small?55:76,bottom:small?66:76,left:small?30:46},duration,maxZoom:16.5});
+ }
+ function tilt(){
+  if(!map||!ready)return;
+  three=!three;
+  const control=$('#tiltMap');
+  control.textContent=three?'2D':'3D';control.setAttribute('aria-pressed',String(three));
+  control.title=three?'Плоская карта':'Объёмные здания';
+  if(three){
+   map.easeTo({pitch:51,zoom:Math.max(map.getZoom(),15.9),center:map.getZoom()<14?points[0]:map.getCenter(),duration:580});
+  }else map.easeTo({pitch:0,bearing:0,duration:450});
+ }
+ function reset(){
+  if(three){three=false;$('#tiltMap').textContent='3D';$('#tiltMap').title='Объёмные здания';$('#tiltMap').setAttribute('aria-pressed','false')}
+  map.jumpTo({pitch:0,bearing:0});fit(360)
+ }
+ const session=activeCity={dispose,fit:reset,tilt,zoom:d=>map?.zoomTo(map.getZoom()+d,{duration:240}),resize:()=>{map?.resize();if(ready&&!three)fit()}};
+ box.hidden=false;box.style.visibility='hidden';frame.classList.add('loadingCity');
+ timeout=setTimeout(fail,11000);
+ loadCity().then(style=>{
+  if(!live())return;
+  map=new maplibregl.Map({container:box,style:JSON.parse(JSON.stringify(style)),center:points[0],zoom:12,
+   minZoom:7,maxZoom:19,attributionControl:false,dragRotate:false,touchPitch:false,renderWorldCopies:false,
+   locale:{'Map.Title':'Карта маршрута','Map.Description':'Масштаб меняется кнопками плюс и минус.'}});
+  map.touchZoomRotate.disableRotation();
+  fit();
+  map.on('error',e=>{if(!ready&&(!map.getStyle()||e.error?.message?.includes('WebGL')))fail()});
+  map.on('load',()=>{
+   if(!live())return;
+   if(!map.queryRenderedFeatures().length){fail();return}
+   try{
+    map.addSource('pora-route',{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:points}}});
+    for(const [id,color,width] of [['edge','#ffffff',10],['line','#1376f3',6]]){
+     map.addLayer({id:'pora-'+id,type:'line',source:'pora-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':width,'line-opacity':.96}})
+    }
+    const overlay=document.createElement('div');overlay.className='cityStops';box.append(overlay);
+    for(const [j,i] of ids.entries()){
+     const b=document.createElement('button'),end=i===c.b,tip=i===c.a||end;
+     b.className=tip?'mapPin'+(end?' end':''):'stopdot';b.dataset.stop=i;b.title=station(i);
+     b.setAttribute('aria-label',station(i));
+     if(tip)b.innerHTML='<span>'+(end?'Б':'А')+'</span>';
+     b.onclick=()=>stopDetails(i);overlay.append(b);buttons.push(b);
+    }
+    const badge=document.createElement('button');
+    badge.className='mapBadge';badge.innerHTML=lineBadge(c.line);badge.onclick=showPath;
+    badge.setAttribute('aria-label','Остановки маршрута '+c.line);overlay.append(badge);
+    function move(){
+     const screen=points.map(pt=>map.project(pt));
+     const place=(b,p)=>{b.style.left=p.x+'px';b.style.top=p.y+'px'};
+     const kept=[screen[0],screen.at(-1)];
+     screen.forEach((p,j)=>{
+      const b=buttons[j],tip=j===0||j===screen.length-1;
+      const near=!tip&&kept.some(q=>Math.hypot(p.x-q.x,p.y-q.y)<(box.clientWidth<520?19:15));
+      b.hidden=near;if(!near){place(b,p);if(!tip)kept.push(p)}
+     });
+     const anchor=screen[Math.floor(screen.length*.52)];
+     badge.hidden=screen.length<5||anchor.y<64||anchor.x<48||anchor.x>box.clientWidth-65||map.getZoom()>15;
+     place(badge,anchor)
+    }
+    map.on('move',move);map.on('resize',move);move();
+    ready=true;clearTimeout(timeout);panel.hidden=true;frame.classList.remove('loadingCity');frame.classList.add('vector');box.style.visibility='visible';
+    $('#tiltMap').hidden=false;
+    $('#attribution').innerHTML='Линия условная · '+ext('https://openfreemap.org/','OpenFreeMap','')+' · '+ext('https://openmaptiles.org/','© OpenMapTiles','')+' · '+ext('https://www.openstreetmap.org/copyright','© OpenStreetMap','');
+    watch=new ResizeObserver(()=>{if(!live())return;map.resize();if(!three&&lastWidth!==box.clientWidth){lastWidth=box.clientWidth;fit()}});
+    watch.observe(box);
+   }catch(e){ready=false;fail()}
+  })
+ }).catch(fail)
+}
+function wireCity(){
+ const box=$('#map'),expand=$('#expandMap'),toggle=$('#tiltMap');
+ function full(){
+  const big=box.classList.toggle('big');
+  document.body.classList.toggle('wideMap',big);
+  expand.title=big?'Свернуть карту':'Развернуть карту';expand.setAttribute('aria-label',expand.title);
+  expand.setAttribute('aria-pressed',String(big));
+  requestAnimationFrame(()=>{if(activeCity)activeCity.resize();else drawMap()})
+ }
+ expand.onclick=full;toggle.onclick=()=>activeCity?.tilt();
+ $('#schemeLayer').onclick=()=>{cityMode=false;if(activeCity){activeCity.dispose();activeCity=null}setLayer(false)};
+ $('#osmLayer').onclick=()=>{
+  if(activeCity)return;
+  cityMode=true;cityUnavailable=false;setLayer(false);activateCity();markLayers()
+ };
+ const fit=$('#fit'),plus=$('#zoomIn'),minus=$('#zoomOut');
+ const orig=[fit.onclick,plus.onclick,minus.onclick];
+ [fit,plus,minus].forEach((b,i)=>b.onclick=()=>{
+  if(!box.classList.contains('vector'))return orig[i]();
+  i===0?activeCity.fit():activeCity.zoom(i===1?1:-1)
+ });
+ if(cityMode&&!cityUnavailable)activateCity();
+ markLayers()
+}
+function markLayers(){
+ const city=geo||!!activeCity;
+ for(const [id,on] of [['osmLayer',city],['schemeLayer',!city]]){
+  const b=$('#'+id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))
+ }
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&$('#map.big'))$('#expandMap').click()});
+
 let geo=false,scale=1,shift=[0,0],lastMap='',ro,mapRender=0;
-function mapMarkup(){return '<div id="map" role="region" aria-label="Интерактивная карта маршрута"><div id="canvas"></div><div class="layers"><button id="schemeLayer">Схема</button><button id="osmLayer">Карта</button></div><div class="zoom">'+glyph('zoomIn','add','Приблизить')+glyph('zoomOut','minus','Отдалить')+glyph('fit','locate','Показать весь путь')+'</div><div id="attribution"></div><button id="traffic" class="roadbar"></button></div>'}
+function mapMarkup(){return '<div id="map" role="region" aria-label="Интерактивная карта маршрута"><div id="canvas"></div><div id="city" hidden></div><div class="layers"><button id="osmLayer">Карта</button><button id="schemeLayer">Схема</button></div><div class="mapTools"><button id="tiltMap" title="Объёмные здания" aria-pressed="false" hidden>3D</button><button id="expandMap" aria-label="Развернуть карту" title="Развернуть карту" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button></div><div class="zoom">'+glyph('zoomIn','add','Приблизить')+glyph('zoomOut','minus','Отдалить')+glyph('fit','locate','Показать весь путь')+'</div><div id="attribution"></div><button id="traffic" class="roadbar"></button></div>'}
 function pix(i,z){
  let p=STOPS[i], lat=p[1]*Math.PI/180,n=256*2**z;
  return [(p[2]+180)/360*n,(1-Math.asinh(Math.tan(lat))/Math.PI)/2*n]
@@ -497,7 +714,7 @@ function pix(i,z){
 function drawMap(){
  const canvas=$('#canvas');if(!canvas)return;
  const uid=++mapRender;
- $('#schemeLayer').classList.toggle('on',!geo);$('#osmLayer').classList.toggle('on',geo);
+ if($('#map').classList.contains('vector'))return;markLayers();
  let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
  let ids=STOPS.map((_,i)=>i).filter(i=>i>=Math.min(c.a,c.b)&&i<=Math.max(c.a,c.b));if(c.a>c.b)ids.reverse();
  let html='',coords=diagram,base='',level=0,x0=0,y0=0,zoom=1;
@@ -528,24 +745,24 @@ function drawMap(){
  const xy=i=>[coords[i][0]*zoom-x0,coords[i][1]*zoom-y0];
  const pts=ids.map(xy);
  const track='M'+pts.map(x=>x.join(' ')).join(' L');
- let line='<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+track+'" stroke="#fff" stroke-width="11"/><path d="'+track+'" stroke="#6244eb" stroke-width="6.5" '+(geo?'stroke-dasharray="10 5"':'')+'/></g>';
+ let line='<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+track+'" stroke="#fff" stroke-width="11"/><path d="'+track+'" stroke="#1376f3" stroke-width="6" '+(geo?'stroke-dasharray="10 5"':'')+'/></g>';
  let markers='';
  for(let i=0;i<ids.length;i++){
   const stop=ids[i],[x,y]=pts[i],atStart=i===0,end=i===ids.length-1,letter=atStart?'А':'Б';
-  if(!atStart&&!end&&w<500&&i%2===1&&ids.length>12)continue;
+  if(!atStart&&!end&&w<500&&i%2===1&&ids.length>12&&scale<1.6)continue;
   if(!atStart&&!end){
    markers+='<button class="stopdot" style="left:'+x+'px;top:'+y+'px" data-stop="'+stop+'" title="'+station(stop)+'" aria-label="'+station(stop)+'"></button>';
   }else{
    markers+='<button class="mapPin '+(end?'end':'')+'" style="left:'+x+'px;top:'+y+'px" data-stop="'+stop+'" title="'+station(stop)+'" aria-label="'+station(stop)+'"><span>'+letter+'</span></button>';
   }
  }
- if(ids.length>5){
+ if(ids.length>5&&scale<=2){
   const [x,y]=pts[Math.floor(ids.length*.53)];
   markers+='<button class="mapBadge" id="mapLine" style="left:'+x+'px;top:'+y+'px">'+lineBadge(c.line)+'</button>'
  }
  canvas.innerHTML=html+'<svg class="baseMap" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+base+line+'</svg>'+markers;
  let loaded=0; const tiles=$$('.tile');
- tiles.forEach(t=>{t.onload=()=>loaded++;t.onerror=()=>{if(uid===mapRender&&loaded===0&&tiles.every(x=>x.complete)&&geo){setLayer(false);notify('Карта недоступна. Показываю схему.')}}});
+ tiles.forEach(t=>{t.onload=()=>loaded++;t.onerror=()=>{if(uid===mapRender&&loaded===0&&tiles.every(x=>x.complete&&!x.naturalWidth)&&geo&&canvas.isConnected){setLayer(false);notify('Карта недоступна. Показываю схему.')}}});
  if($('#mapLine'))$('#mapLine').onclick=showPath;
  $$('.stopdot,.mapPin').forEach(b=>b.onclick=()=>stopDetails(Number(b.dataset.stop)))
 }
@@ -557,12 +774,13 @@ function mountMap(){
  const change=k=>{const val=Math.min(8,Math.max(geo?.5:.8,scale*k));shift=shift.map(x=>x*val/scale);scale=val;drawMap()};
  $('#zoomIn').onclick=()=>change(geo?2:1.28);$('#zoomOut').onclick=()=>change(geo?.5:1/1.28);
  const canvas=$('#canvas');let p=null;
+ canvas.onwheel=e=>{if(!geo)return;e.preventDefault();change(e.deltaY<0?2:.5)};
  canvas.onpointerdown=e=>{if(e.target.closest('button'))return;p=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
  canvas.onpointermove=e=>{if(p)canvas.style.transform='translate('+(e.clientX-p[0])+'px,'+(e.clientY-p[1])+'px)'};
  canvas.onpointerup=e=>{if(!p)return;shift=shift.map((v,i)=>Math.min(1250,Math.max(-1250,v+[e.clientX,e.clientY][i]-p[i])));p=null;canvas.style.transform='';drawMap()};
  canvas.onpointercancel=()=>{p=null;canvas.style.transform=''};
  if(ro)ro.disconnect();
- if(window.ResizeObserver){ro=new ResizeObserver(drawMap);ro.observe(canvas)}
+ if(window.ResizeObserver){ro=new ResizeObserver(()=>{if(canvas.isConnected&&!canvas.hidden)drawMap()});ro.observe(canvas)}
  drawMap()
 }
 
@@ -726,7 +944,7 @@ function stopDetails(i){
  const path=i===c.a||i===c.b;
  dialog(station(i),'<p>'+city(i)+side(i)+'</p><div class="summary"><b>Транспорт на остановке</b><div class="inline">'+lineBadge('28')+(i<=10?lineBadge('4к'):'')+'</div></div>'+
  (i!==c.a?'<button class="primary" id="fromHere">Отсюда</button>':'')+(i!==c.b?'<button class="'+(path?'primary':'secondary full')+'" id="toHere">Сюда</button>':'')+
- ext(stopLink(i),'Остановка в Яндекс Картах','link full'));
+ '<a class="link full" target="_blank" rel="noopener noreferrer" href="https://2gis.ru/moscow/search/'+encodeURIComponent(city(i)+' остановка '+station(i))+'">Открыть в 2ГИС ↗</a>'+ext(stopLink(i),'Остановка в Яндекс Картах','link full'));
  function set(key){close();if(path)update({a:c.b,b:c.a,walk:c.after,after:c.walk});else update({[key]:i})}
  if($('#fromHere'))$('#fromHere').onclick=()=>set('a');
  if($('#toHere'))$('#toHere').onclick=()=>set('b')
@@ -815,6 +1033,7 @@ function update(fields,keep=false){
  save();render()
 }
 function render(){
+ releaseMap();
  const nav=[['trip','route','Поездка'],['board','calendar','Расписание'],['saved','mark','Мои маршруты']];
  $('#nav').innerHTML=nav.map(([key,k,t])=>'<button data-go="'+key+'" class="'+(tab===key?'current':'')+'" '+(tab===key?'aria-current="page"':'')+'>'+icon(k,19)+t+'</button>').join('');
  $$('[data-go]').forEach(x=>x.onclick=()=>go(x.dataset.go));nowClock();syncStatus();
@@ -844,7 +1063,7 @@ function render(){
    $('#shortTrip').onclick=()=>{close();update({a,b,line:'4к'})}
   }else update({line:mini?'4к':'28'})
  });
- if(tab==='trip'){mountMap();$('#traffic').onclick=trafficUI}
+ if(tab==='trip'){geo=cityMode&&cityUnavailable;mountMap();wireCity();$('#traffic').onclick=trafficUI}
  refresh(p)
 }
 function point(key,title){
