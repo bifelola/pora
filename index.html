@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fb">
+<meta name="description" content="Пора — время выхода из дома и расписание транспорта. Королёв и Мытищи.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://tile.openstreetmap.org; connect-src 'self' https://routing.api.2gis.com; base-uri 'none'; form-action 'none'">
+<title>Пора — Королёв и Мытищи</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE5IiBmaWxsPSIjNjA0MmVkIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTYgNDVWMjhhMTIgMTIgMCAwIDEgMTItMTJoMTFhOSA5IDAgMCAxIDAgMThoLTciLz48cGF0aCBkPSJNMzIgMzRoOWE3IDcgMCAwIDEgNyA3djUiLz48L2c+PGNpcmNsZSBjeD0iMTYiIGN5PSI0NyIgcj0iNyIgc3Ryb2tlPSIjNjA0MmVkIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IiNhN2ZiY2UiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjQ3IiByPSI1IiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==">
+<style>*{box-sizing:border-box}
+:root{--ink:#1d233a;--muted:#69728a;--edge:#e6e8f1;--violet:#6041eb;--pale:#f1eeff;--light:#f6f7fb;--teal:#087865;color:var(--ink);font:16px/1.35 "Segoe UI",Roboto,Arial,sans-serif;background:#f4f5fa;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+body{margin:0}button,input,textarea{font:inherit;color:inherit}button,a,input,summary{touch-action:manipulation}
+button,a{cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s}
+button{border:none;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;line-height:1.25}a{color:var(--violet);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+button:disabled{opacity:.52;cursor:default}
+button:not(:disabled):active{filter:brightness(.95)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #a48aff;outline-offset:3px}
+svg{display:block;flex-shrink:0}h1,h2,h3,p{margin:0}h1,h2{font-size:1.36rem;line-height:1.2;font-weight:700;letter-spacing:-.7px}h1{font-size:1.56rem}h3{font-size:1.05rem}
+p{line-height:1.54}b,strong{font-weight:650}small,.note{font-size:.875rem;line-height:1.42;color:var(--muted);font-weight:400}
+.frame{width:min(1270px,93%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+.bar,nav,.user,.sync,#clock,.head,.inline,.layers,.signal,.heroTime{display:flex;align-items:center}
+.bar{height:78px;justify-content:space-between;gap:32px}
+.logo{letter-spacing:-1.6px;font-size:1.85rem;font-weight:800;gap:10px}
+.logo img{height:41px;width:41px}
+nav{gap:34px;height:100%}
+nav button{height:100%;position:relative;font-size:.96rem;white-space:nowrap;color:#656c83;gap:9px}
+nav .current,nav button:hover,.link,.saveRoute,.source{color:var(--violet)}
+nav .current:after{position:absolute;height:3px;background:var(--violet);content:"";bottom:0;left:0;right:0;border-radius:4px 4px 0 0}
+.user{gap:22px;font-size:.9rem}
+#clock{gap:6px;white-space:nowrap;font-weight:600}
+#clock span,#clock svg{color:var(--muted);font-weight:400}
+.sync,.secondary{padding:10px 15px;border:1px solid var(--edge);border-radius:12px;gap:9px}
+.sync:hover,.secondary:hover,.iconBtn:hover{background:#f0f1f8}
+.sync.joined{color:var(--teal);background:#e5f7f0}
+.layout{display:grid;grid-template-columns: minmax(375px,35fr) minmax(0,65fr);align-items:start;gap:22px}
+main.frame{padding:26px 0 38px}
+.card{background:white;border:1px solid #e6e8f1;box-shadow:0 3px 8px #25204f04,0 1px 3px #31385604;border-radius:23px}
+.planner{padding:24px;min-width:0}
+.head{justify-content:space-between;gap:10px}
+.saveRoute{font-size:.9rem;gap:6px;border-radius:10px;padding:8px 10px;background:var(--pale)}
+.saveRoute.pinned{background:var(--violet);color:white}
+.points{margin:19px 0 14px;padding:0 12px 0 17px;border-radius:17px;border:1px solid var(--edge);display:flex;align-items:center;gap:14px}
+.pathMarks{display:grid;justify-items:center;align-content:space-between;height:82px;position:relative}
+.pathMarks i{width:13px;height:13px;border:3.5px solid var(--violet);border-radius:50%;background:white}
+.pathMarks i:last-child{border-color:#1eac87;border-radius:4px}
+.pathMarks b{width:2px;height:43px;background:repeating-linear-gradient(#b7bace 0 3px,transparent 3px 6px)}
+.endpoints{flex:1;min-width:0}
+.point{width:100%;min-height:68px;display:grid;justify-items:start;align-content:center;justify-content:start;text-align:left;gap:4px;padding:10px 0}
+.point:first-child{border-bottom:1px solid var(--edge)}
+.point:hover b{color:var(--violet)}
+.point b{font-size:1.03rem;letter-spacing:-.27px;line-height:1.25;overflow-wrap:anywhere}
+.point span,.timing span{color:var(--muted);font-size:.82rem;font-weight:400}
+.iconBtn{width:38px;height:38px;border-radius:11px;flex-shrink:0;background:var(--light)}
+#reverse{color:var(--violet);background:var(--pale)}
+#reverse:hover,.saveRoute:not(.pinned):hover{background:#e7e1ff}
+#transport,.dayTabs{display:flex;gap:8px}
+#transport button,.dayTabs button{flex:1;border:1px solid var(--edge);padding:11px 6px;font-size:.9rem;gap:7px;letter-spacing:-.15px;border-radius:12px;color:#58617b;white-space:nowrap}
+#transport .active,.dayTabs .active{color:var(--violet);border-color:#c4b8ff;background:#f1edff}
+#transport button:hover,.dayTabs button:hover{border-color:#b7aaff}
+.timing{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0 0}
+.timing label{position:relative;border:1px solid var(--edge);border-radius:14px;padding:11px 14px 10px;display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:0;cursor:pointer}
+.timing label:hover,.points:focus-within{border-color:#bcb0ff}
+.timing span,.timing strong{display:flex;align-items:center;gap:6px}
+.timing strong{justify-content:space-between;font-size:1.07rem;min-height:26px}
+.timing strong svg{color:var(--muted)}
+#date{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:pointer}
+#date::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;margin:0;padding:0}
+#dayLabel:focus-within{outline:2px solid #a48aff}
+#arrival{border:none;outline-offset:1px;padding:0;margin:0;background:transparent;font-size:1.15rem;font-weight:650;line-height:1.2;min-height:26px;width:100%;min-width:0;color:var(--ink);cursor:pointer}
+#arrival::-webkit-calendar-picker-indicator{opacity:.5;width:16px;height:16px;cursor:pointer}
+#arrival::-webkit-datetime-edit{padding:0}
+.params{font-size:.875rem;width:100%;justify-content:flex-start;gap:8px;color:#626982;font-weight:400;min-height:57px;white-space:nowrap}
+.params b{color:var(--ink);font-weight:600}.params i{width:3px;height:3px;border-radius:50%;background:#a6abbd;margin:0 2px}
+.params svg:last-child{color:var(--violet);margin-left:auto}
+.params:hover{color:var(--violet)}
+#answer{background:linear-gradient(112deg,#5839df 0,#6845eb 58%,#795af7 100%);color:white;border-radius:18px;overflow:hidden}
+.answerMain{position:relative;min-height:147px;display:flex;flex-direction:column;justify-content:center;padding:17px 21px 16px}
+.answerMain>div{z-index:1;pointer-events:none}
+.ansTitle{font-weight:500;letter-spacing:-.12px;font-size:1rem}
+.leave{font-size:clamp(3.2rem,4.35vw,4.1rem);line-height:1.07;letter-spacing:-2.1px;font-weight:700;margin:3px 0 7px}
+.countdown{font-size:.9rem;color:#f1eeff}
+.art{position:absolute;width:49%;right:-2%;top:3%;height:92%}
+.ansFoot{width:100%;background:#3414ac45;color:white;padding:13px 18px;font-size:.9rem;justify-content:flex-start;gap:9px}
+.ansFoot:hover{background:#3613a55c}
+.extraKind{margin-left:auto;font-size:.81rem;font-weight:400;color:#eeeaff}
+.legLine{margin:0;width:100%;padding:19px 3px 16px;justify-content:space-between;text-align:left;gap:16px;border-bottom:1px solid var(--edge)}
+.legLine span{display:grid;gap:3px}
+.legLine span:last-child{text-align:right}
+.legLine b{font-size:1.23rem;letter-spacing:-.35px}
+.legLine small{font-size:.84rem}
+.connector{position:relative;flex:1;height:1px;background:#d8dbe6;text-align:center;display:flex;align-items:center;justify-content:center}
+.connector em{background:white;font-weight:500;padding:0 6px;color:#69728a;font-size:.79rem;display:flex;gap:3px;white-space:nowrap}
+.connector:before,.connector:after{content:"";width:6px;height:6px;border-radius:50%;border:1.5px solid #abb2c7;position:absolute;left:0;background:white}
+.connector:after{left:auto;right:0}
+.dataLink{color:var(--muted);font-weight:500;font-size:.86rem;width:100%;padding:16px 0 0}
+.dataLink:hover{color:var(--violet)}
+.right{display:grid;gap:20px;min-width:0}
+.mapCard{position:relative;overflow:hidden;border-color:#dee3ee}
+#map{position:relative;background:#eff2f8;height:clamp(365px,31.7vw,446px);overflow:hidden;isolation:isolate}
+#canvas,.baseMap{width:100%;height:100%;position:absolute;inset:0;user-select:none;touch-action:none}
+#canvas{cursor:grab}#canvas:active{cursor:grabbing}
+.tile{position:absolute;pointer-events:none}
+.layers,.zoom,.roadbar,.mapBadge{background:white;position:absolute;z-index:2;box-shadow:0 2px 6px #32315615,0 6px 19px #3231560d;border-radius:12px}
+.layers{padding:4px;left:18px;top:17px}
+.layers button{font-size:.88rem;color:#5a637a;border-radius:9px;padding:8px 15px}
+.layers button.on{background:#edeaff;color:var(--violet)}
+.zoom{right:17px;top:50%;transform:translateY(-50%);display:grid;overflow:hidden}
+.zoom button{background:white;border-radius:0;width:40px;height:41px}
+.zoom button:hover,.roadbar:hover{background:#f4f1ff}
+.zoom button+button{border-top:1px solid var(--edge)}
+.roadbar{left:18px;bottom:18px;padding:11px 14px;font-size:.89rem}
+.roadbar b{color:var(--violet);white-space:nowrap}
+.roadbar>svg{margin-left:3px;color:var(--muted)}
+.light{display:flex;flex-direction:column;gap:1.5px;background:#30374b;padding:3px;border-radius:6px}
+.light i{border-radius:50%;width:4px;height:4px;background:#ff6552}
+.light i+i{background:#ffcb54}.light i+i+i{background:#6ce4b5}
+.mapBadge{border:3px solid white;border-radius:12px;transform:translate(-50%,-128%);box-shadow:0 3px 7px #2c126332;background:var(--violet)}
+.mapBadge .badge{color:white;background:transparent;padding:5px 10px}
+.mapPin,.stopdot{position:absolute;transform:translate(-50%,-50%);z-index:1}
+.mapPin{transform:translate(-50%,-96%);filter:drop-shadow(0 3px 2px #1a144c2a);border-radius:50% 50% 50% 5px}
+.mapPin span{position:relative;display:grid;place-items:center;width:42px;height:42px;color:white;font-size:1.13rem;line-height:1;font-weight:700;padding-bottom:2px}
+.mapPin span:before{content:'';position:absolute;inset:0;transform:rotate(-45deg);background:var(--violet);border-radius:50% 50% 50% 6px;z-index:-1;border:3px solid white}
+.mapPin.end span:before{background:#119f7b}
+.stopdot{height:25px;width:25px;border-radius:50%}
+.stopdot:after{content:"";width:8px;height:8px;border:3px solid var(--violet);border-radius:50%;background:white}
+.stopdot:hover:after{border-width:5px}
+#attribution{font-size:.75rem;position:absolute;bottom:5px;right:8px;color:#5e6a84;background:#ffffffd9;border-radius:5px;padding:2px 5px}
+#attribution a{color:#375b93}
+.board{padding:23px 24px 12px}
+.link{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--violet);font-size:.91rem;padding:5px 2px}
+.link:hover{text-decoration:underline}
+.tableHead,.tripRow{display:grid;grid-template-columns:1fr 1.07fr 1.12fr .9fr 1.22fr;align-items:center;text-align:left;width:100%;gap:8px}
+.tableHead{color:var(--muted);font-size:.81rem;margin:21px 0 9px;padding:0 11px}
+.tableHead span:last-child,.rowHint{text-align:right}
+.tripRow{border-top:1px solid #eceef5;padding:13px 11px;font-size:1rem;border-radius:0;color:var(--ink);font-weight:500;min-height:58px}
+.tripRow:hover:not(:disabled),.tripRow.selected{background:#f6f4ff;border-radius:12px;border-color:transparent}
+.tripRow.selected .rowHint{color:var(--violet);font-weight:650}
+.tripRow b{font-size:1.1rem;font-weight:650}
+.badge{display:inline-flex;align-items:center;justify-content:center;justify-self:start;gap:6px;background:#eeeaff;color:var(--violet);padding:6px 10px;border-radius:9px;font-weight:700;font-size:.93rem;line-height:1.1;white-space:nowrap}
+.badge.mini{background:#dcf7ee;color:#087865}
+.rowHint,.travel{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.rowHint{color:#53617b}
+.boardSubtitle{margin:12px 0 18px;color:var(--muted);font-weight:500}
+.dayTabs button{max-width:145px}
+.boardMeta{margin:20px 0 10px;font-weight:600;color:#454e69}
+.timetable{position:relative;max-height:485px;overflow:auto;overscroll-behavior:contain}
+.board .note,#legs .note{margin:12px 0}
+.boardLinks{display:flex;padding:13px 10px 4px;border-top:1px solid var(--edge)}
+.boardLinks a{font-size:.865rem}
+.favorites{max-width:900px;margin:auto;padding:28px}
+.savedList{display:grid;gap:10px;margin:24px 0}
+.savedEntry{display:flex;gap:12px;border:1px solid var(--edge);border-radius:16px;padding:14px 18px;align-items:center}
+.savedEntry>button:first-child{flex:1;justify-content:start;text-align:left;gap:17px}
+.savedEntry b{font-size:1.12rem;overflow-wrap:anywhere}
+.savedEntry small{display:block;margin-top:6px}
+em{font-style:normal}.savedEntry em{margin-left:auto;color:var(--violet);white-space:nowrap}
+.void{text-align:center;padding:56px 10px 24px}.void svg{color:var(--violet);margin:0 auto 20px}.void p{margin:12px auto;color:var(--muted);max-width:450px}
+.primary,.secondary,.danger,.full{width:100%;margin-top:16px;min-height:46px;font-size:.96rem}
+.primary,.secondary,.danger{padding:13px 18px;border-radius:13px}
+.primary{color:white;background:var(--violet)}.primary:hover{background:#4b2ccc}
+.primary.compact{display:flex;width:auto;margin:15px auto 0}
+.danger{margin-top:8px;color:#b83852}
+.warning{color:#8e5313;background:#fff3dd;border-radius:12px;padding:11px 13px;font-size:.875rem;margin:12px 0 0}
+.emptyResult{padding:20px}.emptyResult p{font-size:.9rem;margin-top:8px}.emptyResult button{background:white;color:var(--violet)}
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;border:0;border-radius:24px;color:var(--ink);width:min(480px,95vw);max-height:90vh;max-height:90dvh;box-shadow:0 20px 90px #17173531;overflow:hidden}
+dialog[open] #sheet{display:flex;flex-direction:column;max-height:90vh;max-height:90dvh}
+dialog::backdrop{background:#18172b57;backdrop-filter:blur(3px)}
+.sheetHead{padding:21px 24px 13px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sheetHead h2{font-size:1.3rem}
+.sheetBody{padding:3px 24px 26px;overflow:auto;overscroll-behavior:contain}
+.sheetBody p,.sheetBody ol{color:#57617c;margin:0 0 15px;font-size:.96rem}
+.sheetBody .error{color:#b33346;font-size:.92rem;margin:10px 0}.error:empty{display:none}
+.sheetBody h3{margin:15px 0 6px}.sheetBody ol{padding-left:20px}.sheetBody li{margin:9px 0}
+.sheetBody label{font-size:.95rem;font-weight:600;display:block}
+.sheetBody input:not([type=radio]),textarea{width:100%;border:1px solid #dfe1ea;padding:12px 13px;border-radius:12px;background:white;font-weight:400;font-size:1rem;margin:8px 0}
+.sheetBody .search{position:relative;margin:0 0 9px}
+.search svg{position:absolute;left:13px;top:21px;color:var(--muted)}
+.sheetBody .search input[type=search]{padding-left:42px;background:#f7f8fb}
+.picker{max-height:51vh;overflow:auto;overscroll-behavior:contain}
+.stopOption,.radio,.numline{width:100%;justify-content:space-between;border-top:1px solid var(--edge);padding:14px 3px;gap:12px;text-align:left}
+.stopOption:hover,.savedEntry:hover{background:var(--light)}
+.stopOption svg{color:var(--violet)}
+.stopOption small,.radio small,.summary small,.timeline small{display:block;margin-top:4px}
+.numline,.stepper,.sheetBody .radio{display:flex;align-items:center}
+.stepper{gap:4px}
+.stepper .iconBtn{color:var(--violet);background:var(--pale);width:35px;height:35px}
+.sheetBody .stepper input[type=number]{width:49px;appearance:textfield;text-align:center;border:none;padding:5px 0;margin:0;font-weight:600}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none}
+.sheetBody .radio{cursor:pointer;justify-content:start}
+.radio input{height:19px;width:19px;flex-shrink:0;accent-color:var(--violet);margin:0}
+.summary{background:#f3f1ff;padding:17px;border-radius:15px;margin-bottom:16px}
+.summary b{vertical-align:middle}.summary small{color:#595a78;font-size:.89rem}
+.summary small+b{display:block;margin-top:12px}.summary .badge{background:white;vertical-align:middle;margin-right:4px}
+.addr{font-size:1.14rem;display:block;margin:4px 0 12px;word-break:break-all;color:var(--violet);user-select:all}
+.inline{gap:8px;margin-top:10px}.sectionGap{margin-top:20px}
+.timeline>div{display:grid;grid-template-columns:65px 1fr;gap:12px;padding:10px 0;font-weight:600}
+.timeline b{color:var(--violet)}.timeline{margin:10px 0 20px}
+.sources{display:grid;gap:13px;margin:12px 0}.source{font-size:.92rem}
+details{border-top:1px solid var(--edge);margin-top:16px}summary{cursor:pointer;font-weight:600;font-size:.95rem;padding:18px 0}
+#toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,15px);max-width:min(90%,560px);width:max-content;background:#22233a;color:white;padding:13px 20px;box-shadow:0 4px 20px #0001;border-radius:15px;opacity:0;transition:.18s;z-index:20;pointer-events:none;font-size:.93rem}
+#toast.visible{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1110px){
+.frame{width:95%}.layout{grid-template-columns:minmax(355px,39fr) minmax(0,61fr);gap:16px}
+.planner,.board{padding:20px}.board{padding-bottom:10px}.right{gap:16px}
+nav{gap:21px}.bar{gap:16px}.user{gap:12px}.sync{padding:10px}
+#map{height:368px}.tableHead,.tripRow{padding-left:4px;padding-right:4px}
+#clock span{display:none}.params{font-size:.83rem}.saveRoute{font-size:.86rem}
+}
+@media(max-width:965px){
+.bar{height:68px}.sync span{display:none}nav button{font-size:.91rem}
+.tableHead span:nth-child(4),.travel{display:none}.tableHead,.tripRow{grid-template-columns:.94fr 1fr 1.14fr 1.4fr;gap:4px}
+.rowHint{font-size:.81rem}.tripRow b,.eta{font-size:.96rem}
+#map{height:363px}.layout{grid-template-columns:350px minmax(0,1fr)}
+.dayTabs{flex-wrap:wrap}.dayTabs button{flex:1 1 36%}
+}
+@media(max-width:800px){
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.frame{width:min(94%,600px)}.bar{height:62px}.user{gap:14px}.logo{font-size:1.63rem}.logo img{width:36px;height:36px}
+#clock span{display:inline}.sync{padding:8px}.sync span{display:inline}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:white;border-top:1px solid var(--edge);height:calc(68px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);justify-content:space-evenly;box-shadow:0 -4px 16px #33325e08;gap:0}
+nav button{flex:1;flex-direction:column;gap:5px;font-size:.81rem}nav button svg{height:22px;width:22px}
+nav .current:after{top:0;bottom:auto;left:28%;right:28%}
+main.frame{padding:14px 0}.layout{display:flex;flex-direction:column;gap:14px}
+.planner,.right{width:100%}.right{gap:14px}.card{border-radius:19px}
+.planner{padding:19px}.points{margin:15px 0 12px}.leave{font-size:3.5rem}
+.answerMain{min-height:138px}.art{width:46%;right:1%}.sync{font-size:.84rem}
+#map{height:310px}.board{padding:18px 15px 8px}
+.tableHead,.tripRow{grid-template-columns:.94fr 1fr 1.18fr 1.35fr}
+.savedEntry{padding:12px;gap:4px}.savedEntry>button:first-child{gap:10px;display:grid;grid-template-columns:auto 1fr}.savedEntry>button:first-child span:nth-child(2){grid-column:span 2;grid-row:2}.savedEntry b{font-size:1rem}
+.favorites{padding:20px}.favorites .head{align-items:flex-start;flex-wrap:wrap}
+#toast{bottom:calc(82px + env(safe-area-inset-bottom))}
+.layout:has(.boardSubtitle) #answer,.layout:has(.boardSubtitle) #legs,.layout:has(.boardSubtitle) #data{display:none}
+.layout:has(.boardSubtitle) .params{min-height:42px;margin-bottom:-9px}
+}
+@media(max-width:520px){
+.frame{width:calc(100% - 24px)}.sync span{display:none}.logo img{width:34px;height:34px}
+.planner{padding:16px}.head h1{font-size:1.37rem}.head h2{font-size:1.17rem}
+.points{padding:0 10px 0 13px;gap:11px}.point{min-height:62px;gap:3px}.point b{font-size:.99rem}.point span{font-size:.785rem}
+.pathMarks{height:76px}.pathMarks b{height:40px}
+.timing{gap:10px;margin-top:13px}.timing label{padding:10px 12px 9px}.params{min-height:52px;font-size:.835rem}
+#transport button{padding:11px 3px;font-size:.88rem;gap:6px}
+.legLine{padding:14px 1px}.dataLink{padding-top:13px}.answerMain{padding:15px 17px;min-height:130px}
+.leave{font-size:3.28rem}.ansFoot{padding:13px 15px}.art{width:46%;right:0}
+.tableHead,.tripRow{padding-right:0;padding-left:0;grid-template-columns:.96fr 1fr 1.06fr 1.3fr}
+.badge{padding:6px 7px;font-size:.86rem;gap:4px}.tableHead{font-size:.75rem}.rowHint{font-size:.78rem}
+.layers{left:12px;top:12px}.layers button{padding:7px 12px}.roadbar{bottom:14px;left:12px;font-size:.81rem;padding:10px 11px}
+#attribution{font-size:.75rem;bottom:2px;right:2px}.zoom{right:8px}.zoom button{width:35px;height:37px}.mapPin span{width:35px;height:35px;font-size:1rem}
+dialog{width:100%;margin:auto 0 0;max-width:none;border-radius:22px 22px 0 0}
+.sheetHead{padding:17px 18px 13px}.sheetBody{padding:0 18px calc(22px + env(safe-area-inset-bottom))}
+}
+@media(max-width:378px){
+.params{font-size:.79rem;gap:5px}.art{width:41%}.timing label{padding:9px}
+#transport button{font-size:.805rem}.point b{font-size:.9rem}.point span{font-size:.75rem}
+.planner,.board{padding:13px}.rowHint{font-size:.75rem}.eta,.tripRow b{font-size:.89rem}
+#clock{font-size:.84rem}.ansFoot{font-size:.83rem}.badge svg{display:none}
+nav button{font-size:.76rem}.tableHead,.tripRow{grid-template-columns:.85fr 1fr 1.06fr 1.22fr}
+}
+@media(min-width:380px) and (max-width:520px){.sync:has(svg+span) span{display:inline;font-size:.81rem}#clock span{display:none}.bar{gap:7px}.user{gap:9px}.sync{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="frame bar">
+  <button class="logo" data-go="trip" aria-label="Пора • к поездке"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE5IiBmaWxsPSIjNjA0MmVkIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTYgNDVWMjhhMTIgMTIgMCAwIDEgMTItMTJoMTFhOSA5IDAgMCAxIDAgMThoLTciLz48cGF0aCBkPSJNMzIgMzRoOWE3IDcgMCAwIDEgNyA3djUiLz48L2c+PGNpcmNsZSBjeD0iMTYiIGN5PSI0NyIgcj0iNyIgc3Ryb2tlPSIjNjA0MmVkIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9IiNhN2ZiY2UiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjQ3IiByPSI1IiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==">Пора</button>
+  <nav id="nav" aria-label="Разделы"></nav>
+  <div class="user"><span id="clock"></span><button class="sync" id="sync"></button></div>
+</div></header>
+<main class="frame" id="app"></main>
+<dialog id="modal" aria-labelledby="modalHeading"><div id="sheet"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+// Minutes since midnight in Moscow. Indices run east to west on bus 28.
+// Stop coordinates are for an overview, not the precise position of a pole.
+const STOPS=[
+ ['Проспект Космонавтов, 34',55.9085,37.8697,0,36],
+ ['Проспект Космонавтов, 31',55.9116,37.8695,1,34],
+ ['Проезд Макаренко',55.9154,37.8699,3,33],
+ ['Проспект Космонавтов, 9',55.9188,37.8704,5,33],
+ ['Улица Исаева, 7',55.9224,37.8667,7,31],
+ ['Станция Болшево',55.9255,37.8607,9,29],
+ ['Библиотека',55.9202,37.8551,11,27],
+ ['МЖК',55.9175,37.8496,13,26],
+ ['Проспект Королёва',55.9169,37.8394,15,24],
+ ['Центральная городская больница',55.9202,37.8298,18,22],
+ ['Станция Подлипки',55.9245,37.8181,22,19],
+ ['Улица Калинина',55.9222,37.8184,23,18],
+ ['ЦНИИМАШ',55.9152,37.8032,28,14],
+ ['Поворот на Королёв',55.9104,37.7928,30,10],
+ ['Хлебозаводская улица',55.9223,37.7848,32,9],
+ ['Микрорайон Леонидовка',55.9279,37.7771,34,7],
+ ['Мытищинская больница',55.9258,37.7708,35,5],
+ ['Микрорайон Химик',55.9238,37.7668,36,3],
+ ['Улица Карла Маркса',55.9182,37.764,38,1],
+ ['Станция Мытищи',55.9146,37.763,40,0]
+];
+const BUS=[[360,373,386,399,412,425,438,451,464,480,500,520,535,550,565,580,595,620,645,670,695,720,740,760,780,800,820,840,865,890,915,935,955,975,987,999,1011,1023,1035,1047,1059,1071,1083,1095,1107,1120,1140,1160,1180,1200,1220,1240,1260,1280],[410,423,439,453,470,483,496,509,522,538,558,578,590,604,615,630,645,670,695,720,745,770,790,810,830,850,870,890,915,940,965,985,1005,1025,1038,1050,1062,1074,1086,1098,1110,1122,1134,1146,1157,1170,1190,1210,1230,1250,1270,1290,1310,1330],[360,375,390,405,420,435,450,465,490,515,540,565,590,615,640,665,690,715,740,765,790,815,840,865,878,890,903,915,928,940,953,965,978,1003,1028,1053,1078,1103,1128,1153,1178,1190,1203,1215,1228,1240,1255,1275],[410,425,440,455,470,485,500,515,540,565,590,615,640,665,690,715,740,765,790,815,840,865,890,915,928,940,953,965,978,990,1003,1015,1028,1053,1078,1103,1128,1153,1178,1203,1228,1240,1253,1265,1278,1290,1305,1325]];
+function station(i,direction){
+ const route=direction||(typeof c==='object'?c:null);
+ if(route){
+  if(route.a>route.b&&i===2)return 'Проспект Космонавтов, 16А';
+  if(route.a<route.b&&i===11)return 'РКК Энергия';
+  if(route.a<route.b&&i===12)return 'НПО ИТ'
+ }
+ return STOPS[i][0]
+}
+const city=i=>i>=14?'Мытищи':'Королёв';
+const side=i=>i===19?' · восточная':i===10||i===5?' · южная':i===0?' · Силикатная':'';
+const pad=n=>String(n).padStart(2,'0');
+function time(n){n=(Math.round(n)%1440+1440)%1440;return pad(Math.floor(n/60))+':'+pad(n%60)}
+function mins(s){return +s.slice(0,2)*60+(+s.slice(3))}
+const DAY=86400000, M=60000, OFFSET=180*M;
+const dateOf=ms=>new Date(ms+OFFSET).toISOString().slice(0,10);
+const startOf=date=>Date.parse(date+'T00:00:00+03:00');
+const today=()=>dateOf(Date.now());
+const newDate=(d,n)=>dateOf(startOf(d)+n*DAY);
+const clock=(d,ms=Date.now())=>Math.floor((ms-startOf(d))/M);
+const weekend=d=>[0,6].includes(new Date(d+'T12:00Z').getUTCDay())||d==='2026-12-31'||(d>='2027-01-01'&&d<='2027-01-10');
+const dayLabel=d=>d===today()?'Сегодня':d===newDate(today(),1)?'Завтра':new Date(d+'T12:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'UTC'});
+function defaults(){
+ const day=today(),now=clock(day);
+ let target=now<435||now>1200?540:Math.ceil((now+90)/15)*15;
+ return {a:3,b:19,date:now>1200?newDate(day,1):day,at:time(target),walk:7,after:0,margin:5,traffic:'auto',extra:10,line:'28',fixed:null}
+}
+const canMini=c=>Math.max(c.a,c.b)<=10;
+const eqPath=(p,q)=>p.a===q.a&&p.b===q.b&&p.line===q.line;
+function normalize(raw,fallback=defaults()){
+ let r=raw||{}, c={...fallback};
+ for(const [k,max] of Object.entries({a:19,b:19,walk:90,margin:90,after:90,extra:120}))
+   if(Number.isInteger(r[k])&&r[k]>=0&&r[k]<=max)c[k]=r[k];
+ if(c.a===c.b)c.b=c.a===19?3:19;
+ if(/^([01]\d|2[0-3]):[0-5]\d$/.test(r.at)&&typeof r.at==='string')c.at=r.at;
+ if(typeof r.date==='string'&&/^20\d\d-\d\d-\d\d$/.test(r.date)&&Number.isFinite(startOf(r.date))&&dateOf(startOf(r.date))===r.date)c.date=r.date;
+ c.line=r.line==='4к'&&canMini(c)?'4к':'28';
+ c.traffic=['auto','manual','off'].includes(r.traffic)?r.traffic:'auto';
+ c.fixed=Number.isInteger(r.fixed)&&r.fixed>=0&&r.fixed<1440?r.fixed:null;
+ return c
+}
+function parseState(s){
+ const config=normalize(s?.config);
+ if(config.date<today()){config.date=today();config.fixed=null;if(mins(config.at)<=clock(today()))config.date=newDate(today(),1)}
+ const saved=Array.isArray(s?.saved)?s.saved.filter(x=>x&&Number.isInteger(x.a)&&Number.isInteger(x.b)).slice(0,35).map(x=>({...normalize(x),title:typeof x.title==='string'?x.title.slice(0,48):''})):[];
+ return {config,saved}
+}
+// Approximate safety allowance for normal peak hours, not real-time traffic.
+function allowance(c,t,base,online){
+ if(c.traffic==='off')return 0;
+ if(c.traffic==='manual')return c.extra;
+ if(online&&online.key===trafficID(c)&&Date.now()-online.ts<10*M&&Math.abs(t-online.dep)<=35)return online.extra;
+ const holiday=weekend(c.date);
+ const k=holiday?(t>=660&&t<1140 ? .11 : .04):
+  ((t>=420&&t<600)||(t>=990&&t<1200))?((t<600)===(c.b>c.a) ? .27 : .2):
+  t>=360&&t<1260 ? .10 : .04;
+ return Math.round(base*k)
+}
+const trafficID=c=>[c.a,c.b,c.line,c.date,c.at].join('-');
+function rowsFor(c,online){
+ const vs=[],out=c.a<c.b,wd=!weekend(c.date);
+ function add(dep,end,h=0){
+  const base=Math.max(1,end-dep), extra=allowance(c,dep,base,online);
+  const arr=dep+base+extra;
+  vs.push({dep,base,extra,arr,scheduled:dep+base,exit:dep-c.walk-h-2,finish:arr+c.after,h,
+   fits:arr+c.after+c.margin<=mins(c.at),net:!!online&&online.key===trafficID(c)&&Date.now()-online.ts<10*M&&Math.abs(dep-online.dep)<=35&&c.traffic==='auto'})
+ }
+ if(c.line==='28'){
+  const source=BUS[(wd?0:2)+(out?0:1)];
+  for(let n=0;n<source.length;n++){
+   const stamp=i=>{
+    const t=source[n];
+    if(!out)return t+STOPS[i][4]-(i<=3&&(!wd||n===2||n===3)?1:0);
+    const shift=wd?(n===3?2:n>=4&&n<=8?6:0):0;
+    const local=wd&&(n>=4&&n<=8)?4:0;
+    return t+STOPS[i][3]+(i>10?Math.round(local+(shift-local)*(i-10)/9):Math.round(local*Math.max(0,(i-5)/5)))
+   };
+   add(stamp(c.a),stamp(c.b))
+  }
+ }else{
+  // Headways for short-turn variants of minibus 4к. Use a whole interval for waiting.
+  const early=out?[0,0,2,3,4,5,6,7,8,10,12]:[17,16,14,14,13,12,11,10,9,7,5];
+  const day=out?[0,1,3,4,6,7,9,10,12,14,17]:[23,21,19,18,16,15,13,11,10,8,5];
+  function block(start,stop,h,offs){
+   for(let t=start;t<=stop;t+=h){
+    const dep=t+offs[c.a];
+    if(!vs.length||dep>vs[vs.length-1].dep+1)add(dep,t+offs[c.b],h)
+   }
+  }
+  if(wd)block(out?285:300,out?329:344,15,early);
+  block(wd?(out?330:345):360,599,4,early);
+  block(600,out?1220:1195,5,day);
+  if(!out)block(1200,1240,5,day.map(x=>x-5))
+ }
+ return vs
+}
+function plan(c,online,ms=Date.now()){
+ const current=clock(c.date,ms),all=rowsFor(c,online),future=all.filter(x=>x.exit>=current);
+ const feasible=future.filter(x=>x.fits);
+ const pick=(c.fixed===null?null:future.find(x=>x.dep===c.fixed))||feasible[feasible.length-1]||future[0]||null;
+ return {current,all,future,pick,delta:pick?mins(c.at)-pick.finish:null}
+}
+function roadPoints(c){
+ let indexes=[c.a,...[5,10,13,15].filter(i=>i>Math.min(c.a,c.b)&&i<Math.max(c.a,c.b)).sort((a,b)=>c.a<c.b?a-b:b-a),c.b];
+ return indexes.map(i=>({type:'stop',lat:STOPS[i][1],lon:STOPS[i][2]}))
+}
+function roadDuration(result){
+ const t=result?.result?.[0]?.total_duration;
+ if(!Number.isFinite(t)||t<=0||t>5*3600)throw Error('Нет данных о маршруте');
+ return t
+}
+if(typeof module!=='undefined')module.exports={BUS,STOPS,normalize,rowsFor,plan,startOf,weekend,clock,defaults,roadPoints,roadDuration,time,mins,allowance,parseState,trafficID};
+
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+function safe(t){return String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")}
+const icons={
+ route:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h8a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h8"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4M17 3v4M7.5 14h1m3 0h1m3 0h1m-9 3.5h1m3 0h1"/>',
+ heart:'<path d="M20 5.7a5.2 5.2 0 0 0-7.5 0l-.5.6-.6-.6A5.2 5.2 0 1 0 4 13l8 7.7 8-7.7a5.2 5.2 0 0 0 0-7.3Z"/>',
+ mark:'<path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.8L5 21Z"/>',
+ pin:'<path d="M16 3l5 5-4 2-3 4v4l-8-8h4l4-3 2-4ZM10 14l-7 7"/>',
+ swap:'<path d="M8 20V4m-4 4 4-4 4 4m4-4v16m-4-4 4 4 4-4"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ walk:'<circle cx="14" cy="4" r="1.6"/><path d="m6 13 1-4 5-2 2 1 2 4 3 1M12 8l-1 6 4 2 2 5m-6-7-2 4-4 3"/>',
+ gear:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+ bus:'<rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 13h16M4 7h16M7 19v2m10-2v2M8 16h.1m7.9 0h.1"/>',
+ minibus:'<path d="M2 17V8q0-2 2-2h11q2 0 3 2l4 5v4h-2m-5 0H9m-6 0H2m0-5h19M7 6v6m6-6v6"/><circle cx="6" cy="17" r="2.4"/><circle cx="17.5" cy="17" r="2.4"/>',
+ close:'<path d="M6 6l12 12M6 18 18 6"/>',
+ tick:'<path d="m4 12 5 5L20 6"/>',
+ expand:'<path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>',
+ map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Zm6-3v15m6-12v15"/>',
+ sync:'<path d="M3 10a9 9 0 0 1 16-4l2 3M21 4v5h-5m5 5a9 9 0 0 1-16 4l-2-3M3 20v-5h5"/>',
+ devices:'<rect x="14" y="7" width="8" height="14" rx="2"/><path d="M10 17H4q-2 0-2-2V5q0-2 2-2h12q2 0 2 1M6 21h4m-2-4v4m9-3h2"/>',
+ add:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',drill:'<path d="m9 6 6 6-6 6"/>',
+ locate:'<circle cx="12" cy="12" r="7"/><path d="M12 2v3M2 12h3m14 0h3M12 19v3"/><circle cx="12" cy="12" r="2"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/>',
+ edit:'<path d="m4 16 13-13 4 4L8 20l-5 1ZM14 6l4 4"/>',
+ trash:'<path d="M3 6h18m-15 0 1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7"/>',
+ search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+ car:'<path d="m4 11 2.5-6h11l2.5 6M3 18h18v-5l-1-2H4l-1 2Zm2 0v2m14-2v2M7 14.5h1m8 0h1"/>',
+ flag:'<path d="M5 21V4c6-4 8 4 15 0v10c-7 4-9-4-15 0"/>',
+ wifi:'<path d="M2 8q10-9 20 0M5 12q7-7 14 0m-11 4q4-4 8 0m-4 4h.1"/>'
+};
+function icon(k,n=20,f=false){return '<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="'+(f?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>'}
+const glyph=(id,k,title,cls='')=>'<button type="button" class="iconBtn '+cls+'" id="'+id+'" aria-label="'+safe(title)+'" title="'+safe(title)+'">'+icon(k)+'</button>';
+function lineBadge(line){return '<span class="badge '+(line==='28'?'':'mini')+'">'+icon(line==='28'?'bus':'minibus',18)+line+'</span>'}
+function notify(msg){const t=$('#toast');t.textContent=msg;t.classList.add('visible');clearTimeout(notify.timeout);notify.timeout=setTimeout(()=>t.classList.remove('visible'),3600)}
+const modal=$('#modal');
+function close(){modal.close()}
+function dialog(title,content,wide=false){
+ modal.className=wide?'wide':'';
+ $('#sheet').innerHTML='<div class="sheetHead"><h2 id="modalHeading">'+safe(title)+'</h2>'+glyph('close','close','Закрыть')+'</div><div class="sheetBody">'+content+'</div>';
+ $('#close').onclick=close;
+ if(!modal.open)modal.showModal(); modal.scrollTop=0;$('.sheetBody').scrollTop=0
+}
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+const ext=(url,title,cl='source')=>'<a class="'+cl+'" rel="noopener" href="'+safe(url)+'">'+title+'</a>';
+function transitLink(c,mode='mt'){
+ const point=i=>STOPS[i].slice(1,3).join(',');
+ return 'https://yandex.ru/maps/?rtext='+point(c.a)+'~'+point(c.b)+'&rtt='+mode+(mode==='auto'?'&l=map%2Ctrf':'')
+}
+function stopLink(i){
+ if(i===3)return 'https://yandex.ru/maps/20728/korolev/stops/stop__9690635/';
+ return 'https://yandex.ru/maps/?text='+encodeURIComponent(city(i)+' остановка '+station(i)+(i===19?' восточная':''))
+}
+function heroArt(line){
+ return '<svg viewBox="0 0 206 146" aria-hidden="true" class="art"><g fill="none" stroke="#fff" opacity=".21" stroke-width="1.6"><path d="M-5 141Q18 76 74 93T139 60T218 23M1 155Q26 86 77 103T149 64T216 34"/><path d="M128 121c37-46 61-19 90-29" stroke-dasharray="4 5"/></g><g stroke="#c9bcff" stroke-width="2.2" stroke-linecap="round"><path d="M22 64h21m-29 9h20M50 28h9m-4-4v9m125 68h10m-5-5v10M165 17h6m-3-3v6"/></g><g transform="translate(45 33) rotate(-8 63 47)" stroke-linejoin="round"><ellipse cx="70" cy="92" rx="67" ry="7" fill="#3820b4" opacity=".42"/><path d="M10 23Q10 10 24 8L78 3Q84 2 92 4L119 10Q128 12 128 25L130 72Q130 80 121 81L83 88 16 77Q10 76 10 65Z" fill="#baaaff"/><path d="M10 23q0-13 14-15l54-5q10-1 16 3l-5 77-73-6q-6-1-6-12Z" fill="#d2caff"/><path d="M87 18q3-12 16-10l16 2q10 2 10 16l2 46q0 11-11 12l-31 3Z" fill="#fff"/><path d="M16 24q0-9 8-9l50-3q7-1 7 6v33l-65-1Z" fill="#2b226c"/><path d="m18 54 62 2v9l-62-4Z" fill="#7655f8"/><path d="M32 14v36m20-37v38m15-38v38" stroke="#d2caff" stroke-width="3"/><path d="M93 25q0-8 8-8l15 1q8 1 8 10l1 24-32 1Z" fill="#302770"/><text x="109" y="32" fill="#c0ffcf" font-size="12" font-weight="800" text-anchor="middle">'+line+'</text><path d="M93 60h32l1 7-32 2Z" fill="#b9a2ff"/><path d="M96 75h7m14-1h6" stroke="#4439a0" stroke-width="4" stroke-linecap="round"/><g fill="#241b62"><ellipse cx="33" cy="76" rx="9" ry="12"/><ellipse cx="75" cy="82" rx="10" ry="13"/><path d="M109 85l15-3q-2 13-15 10Z"/></g><g fill="#a79de0"><ellipse cx="31" cy="76" rx="4" ry="6"/><ellipse cx="73" cy="82" rx="4.3" ry="6.5"/></g></g></svg>'
+}
+
+// The diagram is deliberately not to scale. The street layer uses Web Mercator.
+const diagram=[[750,360],[747,316],[735,276],[716,221],[691,177],[652,137],[616,157],[581,190],[540,190],[508,158],[480,121],[454,148],[414,188],[368,247],[333,187],[286,140],[232,140],[194,164],[157,201],[110,248]];
+function diagramBackground(){
+ const forests=['M-20 45Q60 52 117 2L33-11H-30Z','M210-10L221 76 274 82 386 37 442 56 490-10Z','M323 444L348 333 409 295 462 307 500 351 574 361 613 448Z','M690 0L697 73 751 115 829 78 829-10Z','M-12 236L31 220 65 270 34 325 -15 300Z','M172 234L218 209 260 231 233 265 204 265Z','M530 117L559 94 586 127 554 146Z','M785 218L829 211 836 306 795 303Z','M613 256L656 230 675 264 630 291Z'];
+ let cityBlocks='';
+ const patches=[[35,175,-16,220,236],[190,140,10,174,128],[264,300,-38,220,160],[527,221,4,210,177],[702,230,-12,155,210],[650,339,-13,110,60],[116,383,10,190,115],[533,60,8,90,54],[805,389,-24,130,140]];
+ for(const [x,y,a,w,h] of patches){
+  let b='';for(let i=-w/2;i<w/2;i+=29)for(let j=-h/2;j<h/2;j+=22){
+   const f=Math.abs(Math.sin(i*x+j*y));if(f<.12)continue;
+   b+='<rect x="'+i+'" y="'+j+'" width="'+(f>.68?24:19)+'" height="'+(f>.5?16:13)+'" rx="3" fill="'+(f>.62?'#e1e4f0':'#e5e8f2')+'"/>'
+  }cityBlocks+='<g transform="translate('+x+' '+y+') rotate('+a+')">'+b+'</g>';
+ }
+ let streets=['M-10 91L125 139 201 143 315 244 391 276 584 266 824 212','M80 439L171 359 290 290 358 227 433 137 474 57 536-8','M391 434L369 293 366 211 309 122 236 57 201-5','M462-10L459 91 479 178 487 211 521 295 498 436','M-11 350L129 301 206 220 252 137 266 98','M499 81L568 61 636 70 704 95 817 107','M531 362L612 285 648 228 682 163 728 121 845 127','M630 440L667 356 724 321 762 319 838 275','M530 286L610 233 697 232 821 190','M-12 215L91 184 154 133 196 60 196-5','M551 192L573 298 598 366','M794-4L748 68 732 202 742 300 814 402','M-10 15L86 39 166 62 255 83 293 145 336 181'];
+ let roads=streets.map(s=>'<path d="'+s+'"/>').join('');
+ const rail='M-10 394Q60 312 103 243L187 108Q230 63 293-10M140 183 Q165 146 248 116 C345 72 403 108 481 109Q540 111 643 123T850 54';
+ const highway='M216 450 Q264 350 338 288T367 175Q380 74 356-3';
+ const water='M-10 266C103 285 53 186 119 177S141 134 132 102 S179 85 168 17L162-15M370 27Q400 44 456 30T571 30Q595 56 648 39T706 34T759 47L833-7';
+ return '<g><rect x="-2000" y="-1500" width="5000" height="4000" fill="#f3f5fa"/>'+cityBlocks+'<g fill="#c6e9d5">'+forests.map(s=>'<path d="'+s+'"/>').join('')+'</g><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round">'+roads+'</g><g fill="none"><path d="'+water+'" stroke="#a3d8fb" stroke-width="9"/><path d="'+rail+'" stroke="#b7bccf" stroke-width="4"/><path d="'+rail+'" stroke="white" stroke-width="2.5" stroke-dasharray="6 4"/><path d="'+highway+'" stroke="#f1d3a9" stroke-width="13"/><path d="'+highway+'" stroke="#fff1d2" stroke-width="9"/><path d="'+highway+'" stroke="#fff" stroke-width="1.5"/><path d="M336 288c-27-4-38 0-27 21s33-31 41-9 37 3 19-9-38-4-33-3" stroke="#fff1d2" stroke-width="6"/></g><g font-family="Arial,sans-serif" text-anchor="middle" fill="#5b647e" paint-order="stroke" stroke="#f5f7fb" stroke-width="4"><g font-size="26" font-weight="700"><text x="206" y="283">Мытищи</text><text x="584" y="262">Королёв</text></g><g fill="#7e88a2" font-size="15" font-weight="500"><text x="565" y="75">Юбилейный</text><text x="213" y="97">Леонидовка</text><text x="644" y="116">Болшево</text><text transform="translate(359 101) rotate(-83)" font-size="12">Ярославское ш.</text><text x="478" y="95">Подлипки</text><text transform="translate(778 302) rotate(78)" font-size="12">пр-т Космонавтов</text></g><g fill="#538c70" stroke="none" font-size="15" font-style="italic"><text x="448" y="361">Лосиный Остров</text></g></g><g fill="#77b998">'+[[423,326],[445,321],[462,337],[477,329],[732,37],[755,52],[254,34],[269,49],[241,38]].map(([x,y])=>'<path transform="translate('+x+' '+y+')" d="M0-8L-5 1h2l-4 5h14L3 1h2Z"/>').join('')+'</g></g>'
+}
+const bgSVG=diagramBackground();
+let geo=false,scale=1,shift=[0,0],lastMap='',ro,mapRender=0;
+function mapMarkup(){return '<div id="map" role="region" aria-label="Интерактивная карта маршрута"><div id="canvas"></div><div class="layers"><button id="schemeLayer">Схема</button><button id="osmLayer">Карта</button></div><div class="zoom">'+glyph('zoomIn','add','Приблизить')+glyph('zoomOut','minus','Отдалить')+glyph('fit','locate','Показать весь путь')+'</div><div id="attribution"></div><button id="traffic" class="roadbar"></button></div>'}
+function pix(i,z){
+ let p=STOPS[i], lat=p[1]*Math.PI/180,n=256*2**z;
+ return [(p[2]+180)/360*n,(1-Math.asinh(Math.tan(lat))/Math.PI)/2*n]
+}
+function drawMap(){
+ const canvas=$('#canvas');if(!canvas)return;
+ const uid=++mapRender;
+ $('#schemeLayer').classList.toggle('on',!geo);$('#osmLayer').classList.toggle('on',geo);
+ let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ let ids=STOPS.map((_,i)=>i).filter(i=>i>=Math.min(c.a,c.b)&&i<=Math.max(c.a,c.b));if(c.a>c.b)ids.reverse();
+ let html='',coords=diagram,base='',level=0,x0=0,y0=0,zoom=1;
+ const bounds=arr=>[0,1].map(j=>{const x=arr.map(i=>i[j]);return [Math.min(...x),Math.max(...x)]});
+ const span=xs=>xs[1]-xs[0],mid=xs=>(xs[1]+xs[0])/2;
+ if(geo){
+  level=17;while(level>10){
+   const [xs,ys]=bounds(ids.map(i=>pix(i,level)));
+   if(span(xs)<w-128&&span(ys)<h-154)break;level--
+  }
+  level=Math.max(9,Math.min(18,level+Math.round(Math.log2(scale))));
+  coords=STOPS.map((_,i)=>pix(i,level));
+  let [xs,ys]=bounds(ids.map(i=>coords[i]));x0=mid(xs)-w/2+18-shift[0];y0=mid(ys)-h/2-shift[1];
+  for(let x=Math.floor(x0/256);x<=Math.floor((x0+w)/256);x++)for(let y=Math.floor(y0/256);y<=Math.floor((y0+h)/256);y++){
+   html+='<img class="tile" alt="" draggable="false" width="256" height="256" src="https://tile.openstreetmap.org/'+level+'/'+x+'/'+y+'.png" style="left:'+Math.round(x*256-x0)+'px;top:'+Math.round(y*256-y0)+'px">'
+  }
+  $('#attribution').innerHTML='Линия схематична · '+ext('https://www.openstreetmap.org/copyright','© OpenStreetMap','');
+ }else{
+  let [xs,ys]=bounds(ids.map(i=>diagram[i]));
+  zoom=Math.min((w-105)/Math.max(span(xs),90),(h-148)/Math.max(span(ys),80),Math.min(w/375,h/197))*scale;
+  if(span(xs)>430)zoom=Math.min((w-126)/span(xs),(h-145)/Math.max(span(ys),100))*scale;
+  const yzoom=zoom;
+  x0=mid(xs)*zoom-w/2+17-shift[0];y0=mid(ys)*yzoom-h/2-9-shift[1];
+  coords=diagram.map(([x,y])=>[x,y*yzoom/zoom]);
+  base='<g transform="translate('+(-x0)+' '+(-y0)+') scale('+zoom+' '+yzoom+')">'+bgSVG+'</g>';
+  $('#attribution').textContent='Схема без масштаба';
+ }
+ const xy=i=>[coords[i][0]*zoom-x0,coords[i][1]*zoom-y0];
+ const pts=ids.map(xy);
+ const track='M'+pts.map(x=>x.join(' ')).join(' L');
+ let line='<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+track+'" stroke="#fff" stroke-width="11"/><path d="'+track+'" stroke="#6244eb" stroke-width="6.5" '+(geo?'stroke-dasharray="10 5"':'')+'/></g>';
+ let markers='';
+ for(let i=0;i<ids.length;i++){
+  const stop=ids[i],[x,y]=pts[i],atStart=i===0,end=i===ids.length-1,letter=atStart?'А':'Б';
+  if(!atStart&&!end&&w<500&&i%2===1&&ids.length>12)continue;
+  if(!atStart&&!end){
+   markers+='<button class="stopdot" style="left:'+x+'px;top:'+y+'px" data-stop="'+stop+'" title="'+station(stop)+'" aria-label="'+station(stop)+'"></button>';
+  }else{
+   markers+='<button class="mapPin '+(end?'end':'')+'" style="left:'+x+'px;top:'+y+'px" data-stop="'+stop+'" title="'+station(stop)+'" aria-label="'+station(stop)+'"><span>'+letter+'</span></button>';
+  }
+ }
+ if(ids.length>5){
+  const [x,y]=pts[Math.floor(ids.length*.53)];
+  markers+='<button class="mapBadge" id="mapLine" style="left:'+x+'px;top:'+y+'px">'+lineBadge(c.line)+'</button>'
+ }
+ canvas.innerHTML=html+'<svg class="baseMap" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+base+line+'</svg>'+markers;
+ let loaded=0; const tiles=$$('.tile');
+ tiles.forEach(t=>{t.onload=()=>loaded++;t.onerror=()=>{if(uid===mapRender&&loaded===0&&tiles.every(x=>x.complete)&&geo){setLayer(false);notify('Карта недоступна. Показываю схему.')}}});
+ if($('#mapLine'))$('#mapLine').onclick=showPath;
+ $$('.stopdot,.mapPin').forEach(b=>b.onclick=()=>stopDetails(Number(b.dataset.stop)))
+}
+function setLayer(v){geo=v;scale=1;shift=[0,0];drawMap()}
+function mountMap(){
+ if(lastMap!==c.a+':'+c.b){scale=1;shift=[0,0];lastMap=c.a+':'+c.b}
+ $('#schemeLayer').onclick=()=>setLayer(false);$('#osmLayer').onclick=()=>setLayer(true);
+ $('#fit').onclick=()=>setLayer(geo);
+ const change=k=>{const val=Math.min(8,Math.max(geo?.5:.8,scale*k));shift=shift.map(x=>x*val/scale);scale=val;drawMap()};
+ $('#zoomIn').onclick=()=>change(geo?2:1.28);$('#zoomOut').onclick=()=>change(geo?.5:1/1.28);
+ const canvas=$('#canvas');let p=null;
+ canvas.onpointerdown=e=>{if(e.target.closest('button'))return;p=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+ canvas.onpointermove=e=>{if(p)canvas.style.transform='translate('+(e.clientX-p[0])+'px,'+(e.clientY-p[1])+'px)'};
+ canvas.onpointerup=e=>{if(!p)return;shift=shift.map((v,i)=>Math.min(1250,Math.max(-1250,v+[e.clientX,e.clientY][i]-p[i])));p=null;canvas.style.transform='';drawMap()};
+ canvas.onpointercancel=()=>{p=null;canvas.style.transform=''};
+ if(ro)ro.disconnect();
+ if(window.ResizeObserver){ro=new ResizeObserver(drawMap);ro.observe(canvas)}
+ drawMap()
+}
+
+const storage={
+ get(k){try{return localStorage.getItem('pora-pages-v1-'+k)}catch{return null}},
+ set(k,v){try{if(v===null)localStorage.removeItem('pora-pages-v1-'+k);else localStorage.setItem('pora-pages-v1-'+k,v)}catch{notify('Этот браузер не разрешает сохранить данные')}}
+};
+function readJSON(x){try{return JSON.parse(x)}catch{return null}}
+const fileMode=location.protocol==='file:';
+const remote=!fileMode&&/^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.|127\.)/.test(location.hostname);
+let token=remote?location.hash.slice(1):'';
+if(token)history.replaceState(null,'',location.pathname);
+if(remote&&!token)try{token=sessionStorage.getItem('pora-session')||''}catch{}
+let {config:c,saved}=parseState(readJSON(storage.get('state')));
+let revision='',owner=false,share=null,waiting=false,dirty=false,seen=false,connected=false,tab='trip',online=null;
+function freshForecast(value){
+ if(!value||value.key!==trafficID(c)||!Number.isInteger(value.extra)||value.extra<0||value.extra>300||!Number.isInteger(value.dep)||!Number.isFinite(value.ts)||Math.abs(Date.now()-value.ts)>10*M)return null;
+ return {key:value.key,extra:value.extra,dep:value.dep,ts:value.ts,live:!!value.live}
+}
+online=freshForecast(readJSON(storage.get('state'))?.forecast);
+const stateJSON=()=>JSON.stringify({config:c,saved,forecast:freshForecast(online)});
+const storeLocal=()=>storage.set('state',stateJSON());
+function syncStatus(){
+ const label=owner?(share?'Сайт включён':'Подключить ПК'):connected?'Синхронно':token?'Нет связи':'Синхронизация';
+ $('#sync').innerHTML=icon(connected&&(!owner||share)?'wifi':'devices',21)+'<span>'+label+'</span>';$('#sync').title=label;
+ $('#sync').setAttribute('aria-label',label);
+ $('#sync').classList.toggle('joined',!!(connected&&(!owner||share)))
+}
+async function request(path,method='GET',body,headers={},timeout=8000){
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),timeout);
+ try{
+  const r=await fetch('/api/'+path,{method,headers:{'X-Pora':token,...headers},body,signal:ac.signal,cache:'no-store',redirect:'error'});
+  if(!r.ok)throw Error(String(r.status));
+  return await r.json()
+ }finally{clearTimeout(timer)}
+}
+function save(){
+ storeLocal();
+ if(!token)return;
+ dirty=true;syncOnce()
+}
+async function syncOnce(){
+ if(!token||waiting||document.hidden&&seen&&!dirty)return;
+ waiting=true;
+ const sent=stateJSON(),write=!!(dirty&&revision);
+ const which=token;
+ try{
+  const x=write?await request('state','PUT',sent,{'If-Match':revision}):await request('state');
+  if(token!==which)return;
+  if(!x.rev)throw Error('offline');
+  owner=x.owner;share=x.share;connected=true;
+  if(!seen)try{sessionStorage.setItem('pora-session',token)}catch{}
+  const changed=revision!==x.rev;
+  revision=x.rev;
+  if(write&&sent===stateJSON())dirty=false;
+  if(changed&&!write&&!dirty&&x.data){
+   const data=parseState(x.data);
+   c=data.config;saved=data.saved;online=freshForecast(x.data.forecast);storeLocal();render();
+  }
+  if(!seen&&modal.open&&$('#pairCode')){close();notify('Устройства связаны')}
+  if(!x.data)dirty=true;
+  seen=true;
+ }catch(e){
+  connected=false;
+  if(token!==which)return;
+  if(e.message==='409'){
+   try{
+    const x=await request('state');
+    revision=x.rev;
+    const device=parseState(x.data);
+    const keep=confirm('На другом устройстве поездка изменилась. Сохранить изменения с этого экрана? При отмене загрузятся данные телефона.');
+    if(!keep){dirty=false;c=device.config;saved=device.saved;online=freshForecast(x.data?.forecast);storeLocal();render()}
+    connected=true
+   }catch{}
+  }else if(e.message==='401'){
+   token='';revision='';dirty=false;seen=false;
+   try{sessionStorage.removeItem('pora-session')}catch{}
+   if(remote)pairUI('Код не подходит. Проверьте код в приложении.')
+  }else if(!seen&&$('#pairError'))$('#pairError').textContent='Нет связи. Проверьте адрес и включён ли сайт на телефоне.'
+ }finally{
+  waiting=false;syncStatus();
+  if(dirty&&token&&connected)setTimeout(syncOnce,60)
+ }
+}
+function pairUI(error=''){
+ dialog('Синхронизация с телефоном','<p>Введите код из приложения «Пора». При первом подключении загрузятся маршруты с телефона.</p><label>Код подключения<input id="pairCode" type="text" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Код из 16 символов"></label><p class="error" id="pairError">'+safe(error)+'</p><button class="primary" id="pair">Подключить</button>');
+ $('#pair').onclick=()=>{
+  const v=$('#pairCode').value.toLowerCase().replace(/[\s-]/g,'');
+  if(!/^[a-z2-9]{16}$/.test(v)){$('#pairError').textContent='В коде 16 букв и цифр.';return}
+  token=v;seen=false;revision='';dirty=false;syncOnce()
+ };
+ $('#pairCode').onkeydown=e=>{if(e.key==='Enter')$('#pair').click()}
+}
+async function toggleShare(){
+ const btn=$('#shareNow');btn.disabled=true;btn.textContent='Подождите…';
+ try{
+  const x=await request('share','POST',share?'off':'on');share=x.share;syncStatus();syncUI()
+ }catch{
+  btn.disabled=false;btn.textContent='Попробовать ещё раз';
+  $('#shareError').textContent='Не удалось открыть сайт. Подключитесь к домашнему Wi-Fi и проверьте доступ к локальной сети.'
+ }
+}
+function syncUI(){
+ if(owner){
+  dialog('Сайт на компьютере','<p>Подключите телефон и компьютер к одной домашней сети Wi-Fi. Оставьте приложение открытым.</p>'+
+  (share?'<div class="summary"><small>Наберите в браузере компьютера</small><strong class="addr">'+safe(share.url)+'</strong><small>Код подключения</small><strong class="addr">'+safe(share.code.match(/.{4}/g).join(' '))+'</strong></div><p>Маршрут, время и закреплённые поездки обновляются в обе стороны. Код действует, пока включён сайт.</p>':'<p>Сайт будет работать прямо с телефона. Отдельный сервер и аккаунт не нужны.</p>')+
+  '<p class="note">Используйте только доверенную сеть. Локальное соединение по HTTP не зашифровано. Не сообщайте код другим людям.</p><p id="shareError" class="error"></p><button class="primary" id="shareNow">'+(share?'Выключить сайт':'Включить сайт')+'</button>');
+  $('#shareNow').onclick=toggleShare;return
+ }
+ if(remote&&token&&seen){
+  dialog('Связь с телефоном','<p>'+(connected?'Синхронизация работает. Изменения появляются на другом устройстве в течение нескольких секунд.':'Связь прервалась. Проверьте, что приложение открыто и оба устройства в одной сети Wi-Fi.')+'</p><button class="primary" id="signout">Отключиться и очистить копию</button>');
+  $('#signout').onclick=()=>{token='';try{sessionStorage.removeItem('pora-session')}catch{}storage.set('state',null);location.reload()};return
+ }
+ if(remote){pairUI();return}
+ dialog('Синхронизация','<p>На этом сайте поездки сохраняются только в вашем браузере. Чтобы работать с телефона и компьютера одновременно, откройте сайт Android-приложения.</p><ol><li>Подключите оба устройства к домашнему Wi-Fi.</li><li>В «Пора» на Android нажмите «Подключить ПК», затем «Включить сайт».</li><li>Откройте показанный адрес в браузере и введите код с телефона.</li></ol><p class="note">Публичная страница и сайт телефона хранят поездки отдельно. Можно перенести текущие настройки с помощью кода поездок.</p><button class="secondary full" id="transfer">Перенести поездки</button>');
+ $('#transfer').onclick=transferUI
+}
+function transferUI(){
+ const v=btoa(unescape(encodeURIComponent(stateJSON())));
+ dialog('Перенос поездок','<p>Скопируйте этот код. На другом устройстве откройте «Мои маршруты» и выберите «Перенести поездки».</p><textarea id="transferCode" readonly rows="3">'+v+'</textarea><button class="secondary full" id="copyCode">Скопировать код</button><label class="sectionGap">Загрузить с другого устройства<textarea id="importCode" rows="3" placeholder="Вставьте код поездок"></textarea></label><p class="note">Загрузка заменит текущую поездку и список закреплённых маршрутов. Ключ 2ГИС в код не входит.</p><button class="primary" id="loadCode">Загрузить поездки</button>');
+ $('#copyCode').onclick=async()=>{const el=$('#transferCode');el.select();try{if(navigator.clipboard)await navigator.clipboard.writeText(v);else if(!document.execCommand('copy'))throw Error();$('#copyCode').textContent='Код скопирован'}catch{$('#copyCode').textContent='Выделено. Скопируйте вручную'}};
+ $('#loadCode').onclick=()=>{
+  try{
+   const value=$('#importCode').value.trim();if(value.length>88000)throw Error();
+   const raw=JSON.parse(decodeURIComponent(escape(atob(value))));if(!raw?.config||!Array.isArray(raw.saved))throw Error();
+   const x=parseState(raw);if(!confirm('Заменить поездки на этом устройстве?'))return;
+   c=x.config;saved=x.saved;online=freshForecast(raw.forecast);save();close();render()
+  }catch{notify('Не удалось прочитать код поездок')}
+ }
+}
+$('#sync').onclick=syncUI;
+setInterval(syncOnce,3200);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncOnce();refresh()}});
+
+function pickStop(key){
+ const other=key==='a'?'b':'a';
+ dialog(key==='a'?'Откуда едем':'Куда едем','<label class="search">'+icon('search')+'<input autocomplete="off" type="search" id="searchBox" placeholder="Найти остановку или город"></label><div class="picker" id="results"></div>');
+ const change=()=>{
+  const text=$('#searchBox').value.toLowerCase().replaceAll('ё','е').trim();
+  const ids=STOPS.map((_,i)=>i).filter(i=>(station(i)+' '+STOPS[i][0]+' '+city(i)+side(i)+(i===2?' космонавтов 16а':i===11?' ркк энергия':i===12?' нпо ит':'')+(i===10?' дачные':'')).toLowerCase().replaceAll('ё','е').includes(text));
+  $('#results').innerHTML=ids.map(i=>'<button class="stopOption" data-place="'+i+'"><span><b>'+station(i)+'</b><small>'+city(i)+side(i)+'</small></span>'+(c[key]===i?icon('tick'):c[other]===i?icon('swap'):'')+'</button>').join('')||'<p class="note">Такой остановки пока нет. Попробуйте название города или номер дома.</p>';
+  $$('[data-place]').forEach(x=>x.onclick=()=>{const i=+x.dataset.place;close();if(i===c[other])update({a:c.b,b:c.a,walk:c.after,after:c.walk});else update({[key]:i})})
+ };$('#searchBox').oninput=change;change()
+}
+function numeric(id,label,n,max=90){
+ return '<div class="numline"><label for="'+id+'">'+label+'</label><div class="stepper">'+glyph(id+'Less','minus','Уменьшить')+'<input type="number" id="'+id+'" inputmode="numeric" min="0" max="'+max+'" value="'+n+'">'+glyph(id+'More','add','Увеличить')+'</div></div>'
+}
+function stepper(id,step=1){
+ const el=$('#'+id);['Less','More'].forEach((side,i)=>$('#'+id+side).onclick=()=>{el.value=Math.max(0,Math.min(+el.max,Math.round(Number(el.value))+(i?step:-step)));el.dispatchEvent(new Event('input'))})
+}
+function walkUI(){
+ dialog('Время пешком и запас','<p>Укажите время в минутах. К посадке добавим ещё 2 минуты, чтобы вы успели подойти заранее.</p>'+numeric('walk','От дома до остановки',c.walk)+numeric('after','От остановки до цели',c.after)+numeric('margin','Запас до прибытия',c.margin)+'<p class="error" id="numErr"></p><button class="primary" id="applyWalk">Применить</button>');
+ ['walk','after','margin'].forEach(k=>stepper(k));
+ $('#applyWalk').onclick=()=>{
+  let values={};for(const k of ['walk','after','margin']){
+   const x=$('#'+k);if(x.value===''||!x.checkValidity()){$('#numErr').textContent='Введите целое число от 0 до 90.';return}values[k]=+x.value
+  }close();update(values)
+ }
+}
+function stopDetails(i){
+ const path=i===c.a||i===c.b;
+ dialog(station(i),'<p>'+city(i)+side(i)+'</p><div class="summary"><b>Транспорт на остановке</b><div class="inline">'+lineBadge('28')+(i<=10?lineBadge('4к'):'')+'</div></div>'+
+ (i!==c.a?'<button class="primary" id="fromHere">Отсюда</button>':'')+(i!==c.b?'<button class="'+(path?'primary':'secondary full')+'" id="toHere">Сюда</button>':'')+
+ ext(stopLink(i),'Остановка в Яндекс Картах','link full'));
+ function set(key){close();if(path)update({a:c.b,b:c.a,walk:c.after,after:c.walk});else update({[key]:i})}
+ if($('#fromHere'))$('#fromHere').onclick=()=>set('a');
+ if($('#toHere'))$('#toHere').onclick=()=>set('b')
+}
+function details(x){
+ const ok=x.fits,remaining=mins(c.at)-x.finish;
+ dialog(c.line==='28'?'Автобус № 28':'Маршрутка № 4к','<p>'+dayLabel(c.date)+' · '+(x.h?'Расчёт по интервалу до '+x.h+' мин':'Время отправления по расписанию')+'</p>'+
+ '<div class="timeline">'+[[x.exit,'Выйти из дома',c.walk+' мин пешком и 2 мин до посадки'+(x.h?', ожидание до '+x.h+' мин':'')],[x.dep,station(c.a),x.h?'Ориентировочная посадка':'Посадка по расписанию'],[x.arr,station(c.b),'В пути '+x.base+' мин и '+x.extra+' мин на пробки'],...(c.after?[[x.finish,'На месте',c.after+' мин пешком']]:[])].map(([t,name,s])=>'<div><b>'+time(t)+'</b><span>'+name+'<small>'+s+'</small></span></div>').join('')+'</div>'+
+ '<p class="'+(ok?'note':'warning')+'">'+(remaining<0?'Позже цели на '+(-remaining)+' мин.':'До '+c.at+' останется '+remaining+' мин.')+'</p>'+
+ '<button class="primary" id="choose">Выбрать этот рейс</button>'+ext(stopLink(c.a),'Посмотреть прибытие в Яндекс Картах','link full'));
+ $('#choose').onclick=()=>{close();tab='trip';update({fixed:x.dep},true);window.scrollTo(0,0)}
+}
+function showPath(){
+ const x=plan(c,online).pick;
+ const stops=STOPS.map((_,i)=>i).filter(i=>i>=Math.min(c.a,c.b)&&i<=Math.max(c.a,c.b));if(c.a>c.b)stops.reverse();
+ dialog('Остановки на пути','<p>'+lineBadge(c.line)+' Основные остановки по ходу движения</p><div class="picker">'+stops.map(i=>'<button class="stopOption" data-view="'+i+'"><span><b>'+station(i)+'</b><small>'+city(i)+side(i)+'</small></span>'+(x&&(i===c.a||i===c.b)?'<b>'+(i===c.b?'≈ ':'')+time(i===c.a?x.dep:x.arr)+'</b>':icon('drill',17))+'</button>').join('')+'</div>'+ext(transitLink(c),'Построить в Яндекс Картах','link full'));
+ $$('[data-view]').forEach(b=>b.onclick=()=>stopDetails(+b.dataset.view))
+}
+function infoUI(){
+ const x=plan(c,online).pick;
+ dialog('Как рассчитано время','<p>Подбираем последний доступный рейс, чтобы успеть к '+c.at+' с запасом '+c.margin+' мин. Если такого нет, показываем ближайший и предупреждаем об опоздании.</p>'+
+ (x?'<div class="summary"><b>Выход в '+time(x.exit)+'</b><small>Из '+time(x.dep)+' вычитаем '+c.walk+' мин на дорогу, 2 мин до посадки'+(x.h?' и '+x.h+' мин ожидания':'')+'.</small><b>На месте около '+time(x.finish)+'</b><small>Посадка в '+time(x.dep)+', дорога '+x.base+' мин, пробки +'+x.extra+' мин, пешком '+c.after+' мин.</small></div>':'')+
+ '<h3>Дорожная обстановка</h3><p>По умолчанию действует примерная поправка по времени суток. В будни закладываем 20–27% в часы пик и 4–10% в остальное время. В выходные — 4–11%. Коэффициенты ориентировочные. В разделе «Пробки» можно изменить задержку вручную или запросить прогноз 2ГИС.</p>'+
+ '<h3>Расписание</h3><p>Встроенная версия за декабрь 2026 года. № 28 ходит по расписанию, № 4к — по интервалам. Для промежуточных остановок время может быть расчётным. Выходные и период с 31 декабря 2026 по 10 января 2027 считаем по графику выходного дня. Возможны изменения, особенно в праздники.</p>'+
+ '<p>Карта показывает расположение остановок приблизительно. Приложение не отслеживает сам автобус по GPS.</p><div class="sources">'+
+ ext('https://rasp.yandex.ru/station/9746033/','Яндекс Расписания · проспект Космонавтов, 9')+
+ ext('https://kudikina.ru/korol/bus/28/'+(c.a<c.b?'A':'B'),'Кудыкина · автобус № 28')+
+ ext('https://kudikina.ru/krlv/mtaxi/4k/'+(c.a<c.b?'B':'A'),'Кудыкина · маршрутка № 4к')+
+ ext(stopLink(c.a),'Прибытие на остановку в Яндекс Картах')+'</div>')
+}
+function trafficUI(){
+ const x=plan(c,online).pick;
+ const radios=[['auto','По времени суток','Прибавка меняется по часам и дням недели'],['manual','Указать задержку','Если известно, на сколько дольше займёт дорога'],['off','Только расписание','Без дополнительного времени на пробки']];
+ dialog('Пробки и время в пути','<div class="summary"><b>'+roadLabel(x)+(x?' · +'+x.extra+' мин':'')+'</b><small>'+(x?.net?'В расчёте использованы данные автомобильного маршрута 2ГИС.':'Автоматическая оценка не учитывает аварии и перекрытия.')+'</small></div>'+
+ radios.map(([v,name,note])=>'<label class="radio"><input type="radio" name="mode" value="'+v+'" '+(v===c.traffic?'checked':'')+'><span>'+name+'<small>'+note+'</small></span></label>').join('')+
+ numeric('extra','Задержка, мин',c.extra,120)+'<p id="trafficErr" class="error"></p><button class="primary" id="applyRoad">Пересчитать</button>'+
+ ext(transitLink(c,'auto'),'Пробки на Яндекс Картах','link full')+
+ '<details id="gis"><summary>Подключить данные 2ГИС</summary><p>Нужен собственный ключ 2ГИС Routing API. Запрос отправит координаты опорных остановок и время поездки. Выполняются два запроса, тариф зависит от ключа. Ключ хранится только до закрытия страницы.</p><p>Сравниваем длительность поездки по дороге с ночным прогнозом. До отправления менее 30 минут — используем текущие пробки, позже — прогноз. Поправка приблизительная и действует 10 минут для соседних рейсов в пределах 35 минут.</p>'+
+ (connected&&!owner?'<p>Запросите прогноз на телефоне. Обновлённый расчёт появится здесь, а ключ останется на телефоне.</p>':'<label>Ключ 2ГИС<input type="password" id="gisKey" autocapitalize="off" autocomplete="off" placeholder="Ключ Routing API"></label><p class="error" id="gisErr"></p><button class="secondary full" id="fetchGis">Запросить прогноз</button>')+
+ ext('https://docs.2gis.com/api/navigation/routing/overview','Документация 2ГИС','link full')+'</details>');
+ stepper('extra',5);$('#extra').oninput=()=>$('[value="manual"]').checked=true;
+ $('#applyRoad').onclick=()=>{if(!$('#extra').checkValidity()||!$('#extra').value){$('#trafficErr').textContent='Укажите задержку от 0 до 120 минут.';return}
+  const mode=$('input[name="mode"]:checked').value,extra=+$('#extra').value;
+  close();update({traffic:mode,extra})};
+ if($('#fetchGis')){
+  $('#gisKey').value=gisKey;$('#fetchGis').onclick=loadTraffic
+ }
+}
+let gisKey='';
+async function getRoad(key,req){
+ const body=JSON.stringify(req);
+ if(owner)return roadDuration(await request('road','POST',body,{'X-Traffic-Key':key},17000));
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),15000);
+ try{
+  const r=await fetch('https://routing.api.2gis.com/routing/7.0.0/global?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body,signal:abort.signal,redirect:'error',referrerPolicy:'no-referrer'});
+  if(!r.ok)throw Error('2ГИС');
+  return roadDuration(await r.json())
+ }finally{clearTimeout(timer)}
+}
+async function loadTraffic(){
+ const key=$('#gisKey').value.trim(),button=$('#fetchGis'),err=$('#gisErr');
+ if(!/^[a-zA-Z0-9._-]{8,180}$/.test(key)){err.textContent='Проверьте ключ 2ГИС.';return}
+ const copy={...c,traffic:'auto'},p=plan(copy,null);
+ if(!p.pick){err.textContent='Сначала выберите дату с доступными рейсами.';return}
+ gisKey=key;button.disabled=true;button.textContent='Получаем данные…';err.textContent='';
+ const shared={points:roadPoints(copy),transport:'driving',output:'summary',locale:'ru'};
+ const live=p.pick.dep-p.current<=30,utc=Math.round(startOf(copy.date)/1000);
+ try{
+  const [current,free]=await Promise.all([
+   getRoad(key,{...shared,...(live?{traffic_mode:'jam'}:{traffic_mode:'statistics',utc:utc+p.pick.dep*60})}),
+   getRoad(key,{...shared,traffic_mode:'statistics',utc:utc+86400+3*3600})]);
+  if(!button.isConnected||!modal.open||trafficID(copy)!==trafficID(c))return;
+  online={key:trafficID(c),dep:p.pick.dep,extra:Math.max(0,Math.ceil((current-free)/60)),live,ts:Date.now()};
+  c.traffic='auto';save();close();render();notify(plan(c,online).pick?.net?'Прогноз применён':'Рейс изменился. Для него используется оценка по времени суток.')
+ }catch{
+  err.textContent='Нет ответа 2ГИС. Проверьте сеть, ключ и доступ к Routing API. Прежний расчёт сохранён.'
+ }finally{button.disabled=false;button.textContent='Запросить прогноз'}
+}
+
+const app=$('#app');
+function nowClock(){const d=today();$('#clock').innerHTML=icon('clock',17)+time(clock(d))+' <span>МСК</span>'}
+function go(next){tab=next;render();window.scrollTo({top:0,behavior:'instant'})}
+function update(fields,keep=false){
+ c=normalize({...c,...fields,fixed:keep?fields.fixed:null});
+ if(!keep)online=null;
+ save();render()
+}
+function render(){
+ const nav=[['trip','route','Поездка'],['board','calendar','Расписание'],['saved','mark','Мои маршруты']];
+ $('#nav').innerHTML=nav.map(([key,k,t])=>'<button data-go="'+key+'" class="'+(tab===key?'current':'')+'" '+(tab===key?'aria-current="page"':'')+'>'+icon(k,19)+t+'</button>').join('');
+ $$('[data-go]').forEach(x=>x.onclick=()=>go(x.dataset.go));nowClock();syncStatus();
+ if(tab==='saved'){renderSaved();return}
+ const p=plan(c,online);
+ app.innerHTML='<div class="layout"><aside class="card planner"><div class="head"><h1>Маршрут</h1><button class="saveRoute" id="saveRoute"></button></div>'+
+ '<div class="points"><div class="pathMarks"><i></i><b></b><i></i></div><div class="endpoints">'+point('a','Откуда')+point('b','Куда')+'</div>'+glyph('reverse','swap','Поменять местами')+'</div>'+
+ '<div id="transport">'+transportOptions()+'</div>'+
+ '<div class="timing"><label id="dayLabel"><span>'+icon('calendar',17)+'Дата</span><strong>'+dayLabel(c.date)+icon('down',17)+'</strong><input type="date" id="date" aria-label="Дата поездки" value="'+c.date+'" min="'+today()+'"></label><label><span>'+icon('clock',17)+'Прибыть к</span><input id="arrival" aria-label="Прибыть к" type="time" required value="'+c.at+'"></label></div>'+
+ '<button class="params" id="params">'+icon('walk',20)+'<span>Пешком <b>'+(c.walk+c.after)+' мин</b></span><i></i><span>Запас <b>'+c.margin+' мин</b></span>'+icon('gear',19)+'</button>'+
+ '<section id="answer" aria-live="polite"></section><div id="legs"></div>'+
+ '<button id="data" class="dataLink">'+icon('info',16)+'Как рассчитано время</button></aside>'+
+ '<div class="right">'+(tab==='trip'?'<section class="card mapCard">'+mapMarkup()+'</section>':'')+'<section class="card board" id="board"></section></div></div>';
+ pinStatus();$('#saveRoute').onclick=pinUI;
+ $('#pointa').onclick=()=>pickStop('a');$('#pointb').onclick=()=>pickStop('b');
+ $('#reverse').onclick=()=>update({a:c.b,b:c.a,walk:c.after,after:c.walk});
+ $('#date').onchange=e=>{const val=e.target.value;if(val&&val>=today())update({date:val});else{e.target.value=c.date;notify('Выберите сегодняшнюю или будущую дату')}};
+ $('#dayLabel').onclick=e=>{if(e.target.id!=='date'&&$('#date').showPicker){e.preventDefault();try{$('#date').showPicker()}catch{}}};
+ $('#arrival').onchange=e=>{if(e.target.value)update({at:e.target.value});else e.target.value=c.at};
+ $('#params').onclick=walkUI;$('#data').onclick=infoUI;
+ $$('#transport button').forEach(el=>el.onclick=()=>{
+  const mini=el.dataset.line==='4к';
+  if(mini&&!canMini(c)){
+   let a=c.a,b=c.b;
+   if(a>10&&b>10){a=3;b=10}else if(b>10){b=10;if(a===10)a=3}else{a=10;if(b===10)b=3}
+   dialog('Маршрутка № 4к','<p>Для № 4к доступен участок между проспектом Космонавтов и Подлипками. До станции Мытищи идёт автобус № 28.</p><div class="summary"><b>'+station(a)+'</b><br>'+station(b)+'</div><button class="primary" id="shortTrip">Выбрать этот участок</button>');
+   $('#shortTrip').onclick=()=>{close();update({a,b,line:'4к'})}
+  }else update({line:mini?'4к':'28'})
+ });
+ if(tab==='trip'){mountMap();$('#traffic').onclick=trafficUI}
+ refresh(p)
+}
+function point(key,title){
+ const id=c[key];
+ return '<button class="point" id="point'+key+'"><span>'+title+' · '+city(id)+side(id)+'</span><b>'+station(id)+'</b></button>'
+}
+function transportOptions(){
+ return ['28','4к'].map(n=>'<button data-line="'+n+'" aria-pressed="'+(n===c.line)+'" class="'+(n===c.line?'active':'')+'">'+icon(n==='28'?'bus':'minibus',19)+(n==='28'?'Автобус 28':'Маршрутка 4к')+'</button>').join('')
+}
+function roadLabel(x){
+ return c.traffic==='manual'?'Вручную':c.traffic==='off'?'Без поправки':x?.net?(online?.live?'Пробки 2ГИС':'Прогноз 2ГИС'):'Оценка по времени суток'
+}
+function refresh(p=plan(c,online)){
+ nowClock();if(tab==='saved'||!$('#answer'))return;
+ const x=p.pick,chosen=x&&c.fixed===x.dep;
+ let hero='';
+ if(x){
+  const soon=x.exit-p.current;
+  const title=p.delta<0?'Ближайший выход':chosen?'Выйти на этот рейс':'Выйти из дома';
+  const date=dayLabel(c.date);
+  const countdown=soon===0?'Уже пора':soon<60?'через '+soon+' мин':soon<1440?'через '+Math.floor(soon/60)+' ч '+(soon%60?soon%60+' мин':''):'';
+  hero='<div class="answerMain"><div class="ansTitle">'+title+'</div><div class="leave">'+time(x.exit)+'</div><div class="countdown">'+date+(countdown?' · '+countdown:'')+'</div>'+heroArt(c.line)+'</div>'+
+  '<button class="ansFoot" id="roadInfo"><span class="signal">'+icon('car',19)+'</span><span>'+(c.traffic==='off'?'Без учёта пробок':'На пробки +'+x.extra+' мин')+'</span><span class="extraKind">'+(x.net?'2ГИС':c.traffic==='manual'?'Вручную':c.traffic==='off'?'':'Оценка')+'</span>'+icon('drill',17)+'</button>';
+  $('#answer').innerHTML=hero;$('#roadInfo').onclick=trafficUI;
+  const warning=p.delta<0?'К '+c.at+' не успеть. Ожидаемое опоздание — '+(-p.delta)+' мин.':p.delta<c.margin?'До указанного времени останется '+p.delta+' мин вместо '+c.margin+'.':'';
+  $('#legs').innerHTML=(warning?'<p class="warning">'+warning+'</p>':'')+
+   '<button class="legLine" id="legLine"><span><small>'+(x.h?'Посадка до':'Посадка')+'</small><b>'+(x.h?'≈ ':'')+time(x.dep)+'</b></span><div class="connector"><em>'+icon(c.line==='28'?'bus':'minibus',15)+(x.arr-x.dep)+' мин</em></div><span><small>Прибытие</small><b>≈ '+time(x.arr)+'</b></span></button>'+
+   (x.h?'<p class="note">Интервал до '+x.h+' мин. Время посадки примерное.</p>':'')+
+   (c.after?'<p class="note">Ещё '+c.after+' мин пешком. На месте около '+time(x.finish)+'.</p>':'')+
+   (chosen?'<button class="link full" id="unpick">Вернуть автоматический выбор</button>':'');
+  $('#legLine').onclick=showPath;
+  if($('#unpick'))$('#unpick').onclick=()=>update({})
+ }else{
+   $('#answer').innerHTML='<div class="emptyResult"><b>На этот день рейсов больше нет</b><p>С учётом времени на дорогу до остановки вы уже не успеете на посадку.</p><button class="secondary" id="tomorrow">Выбрать следующий день</button></div>';
+   $('#tomorrow').onclick=()=>update({date:newDate(c.date,1)});
+   $('#legs').innerHTML=''
+ }
+ if($('#traffic'))$('#traffic').innerHTML='<span class="light"><i></i><i></i><i></i></span>Пробки'+(x&&c.traffic!=='off'?' <b>+'+x.extra+' мин</b>':'')+icon('gear',16);
+ drawBoard(p)
+}
+function drawBoard(p){
+ const full=tab==='board',x=p.pick,day=c.date,mini=c.line==='4к';
+ const far=x&&p.future.indexOf(x)>=3;
+ const first=far?Math.min(p.future.length-3,p.future.indexOf(x)-1):0;
+ let list=full?p.all:p.future.slice(first,first+3);
+ const board=$('#board');
+ let title=full?'Расписание':far?'Рейсы к '+c.at:(day===today()?'Ближайшие рейсы':'Рейсы на '+dayLabel(day).toLowerCase());
+ let top='<div class="head"><h2>'+title+'</h2><button class="link" id="openBoard">'+(full?'К поездке':'Все рейсы')+'</button></div>';
+ if(full){
+  top+='<div class="boardSubtitle">'+station(c.a)+' — '+station(c.b)+'</div><div class="dayTabs">'+[0,1,2,3].map(n=>{
+   const d=newDate(today(),n);return '<button class="'+(c.date===d?'active':'')+'" data-date="'+d+'">'+dayLabel(d)+'</button>'
+  }).join('')+'</div><div class="boardMeta">'+(weekend(c.date)?'Выходной день':'Будний день')+' · '+dayLabel(c.date)+' · МСК</div>'
+ }
+ if(mini)top+='<p class="note">Интервальное движение. Показаны ориентиры для посадки, возможны отклонения.</p>';
+ if(!list.length){board.innerHTML=top+'<p class="note">Подходящих отправлений больше нет. Выберите другую дату.</p>'}
+ else{
+  let rows=list.map(r=>{
+   const selected=x&&x.dep===r.dep,past=r.exit<p.current;
+   return '<button class="tripRow '+(selected?'selected':'')+'" data-trip="'+r.dep+'" '+(past?'disabled':'')+'>'+lineBadge(c.line)+'<b>'+(mini?'≈ ':'')+time(r.dep)+'</b><span class="eta">≈ '+time(r.arr)+'</span><span class="travel">'+(r.arr-r.dep)+' мин</span><span class="rowHint">'+(past?'Уже поздно':selected?'Выбран':r.h?'до '+r.h+' мин':r.exit-p.current<60?(r.exit===p.current?'Пора':'Через '+(r.exit-p.current)+' мин'):'Выйти в '+time(r.exit))+'</span></button>'
+  }).join('');
+  board.innerHTML=top+'<div class="tableHead"><span>Маршрут</span><span>Посадка</span><span>Прибытие</span><span>В пути</span><span>'+(mini?'Интервал':'Из дома')+'</span></div><div class="timetable">'+rows+'</div>'+
+   '<div class="boardLinks">'+ext(stopLink(c.a),'Прибытие на остановку в Яндекс Картах','source')+'</div>'+(full?'<p class="note">Слева указано время по '+(mini?'интервалу':'расписанию')+'. Прибытие включает выбранную поправку на пробки. Нажмите на рейс, чтобы увидеть подробности.</p>':'')
+ }
+ $('#openBoard').onclick=()=>go(full?'trip':'board');
+ $$('[data-date]').forEach(b=>b.onclick=()=>update({date:b.dataset.date}));
+ $$('[data-trip]').forEach(b=>b.onclick=()=>details(p.all.find(r=>r.dep===+b.dataset.trip)));
+ if(full){
+  const table=$('.timetable'),active=$('.tripRow.selected');
+  if(table&&active)table.scrollTop=Math.max(0,active.offsetTop-table.clientHeight*.3)
+ }
+}
+function pinStatus(){
+ const yes=saved.some(x=>eqPath(c,x));
+ $('#saveRoute').innerHTML=icon('mark',19,yes)+(yes?'Закреплён':'Закрепить');
+ $('#saveRoute').classList.toggle('pinned',yes);
+}
+function pinUI(index=saved.findIndex(x=>eqPath(c,x))){
+ if(typeof index!=='number')index=saved.findIndex(x=>eqPath(c,x));
+ const edit=index>=0,route=tab==='saved'&&edit?saved[index]:c;
+ if(!edit&&saved.length>=35){notify('Можно сохранить до 35 маршрутов');return}
+ dialog(edit?'Закреплённый маршрут':'Закрепить маршрут','<div class="summary">'+lineBadge(route.line)+' <b>'+station(route.a,route)+'</b><small>До остановки «'+station(route.b,route)+'» к '+route.at+'</small></div><label>Название<input id="pinName" maxlength="48" autocomplete="off" placeholder="Например, На учёбу" value="'+safe(edit?saved[index].title:'')+'"></label><p class="note">Сохранятся остановки, транспорт, время прибытия, пешие участки и запас. Рейс подберётся на день поездки.</p><button class="primary" id="pinDo">'+(edit?'Обновить маршрут':'Закрепить')+'</button>'+(edit?'<button class="danger full" id="removePin">Открепить</button>':''));
+ $('#pinDo').onclick=()=>{
+  let s={...route,fixed:null,title:$('#pinName').value.trim()||city(route.a)+' — '+station(route.b)};
+  if(edit)saved[index]=s;else saved.unshift(s);
+  close();save();render();notify(edit?'Изменения сохранены':'Маршрут закреплён')
+ };
+ if(edit)$('#removePin').onclick=()=>{saved.splice(index,1);close();save();render();notify('Маршрут откреплён')}
+}
+function renderSaved(){
+ app.innerHTML='<section class="card favorites"><div class="head"><h1>Мои маршруты</h1><button class="link" id="transfer">'+icon('sync',18)+'Перенести поездки</button></div>'+
+ (saved.length?'<div class="savedList">'+saved.map((s,i)=>'<div class="savedEntry"><button data-saved="'+i+'">'+lineBadge(s.line)+'<span><b>'+safe(s.title)+'</b><small>'+station(s.a,s)+' — '+station(s.b,s)+'</small></span><em>к '+s.at+'</em></button>'+glyph('edit'+i,'edit','Изменить или открепить маршрут')+'</div>').join('')+'</div>':'<div class="void">'+icon('mark',40)+'<h2>Пока нет закреплённых маршрутов</h2><p>Закрепите поездку, чтобы больше не вводить остановки и время прибытия.</p></div>')+
+ '<button class="primary compact" id="newTrip">'+icon('add',19)+'Настроить поездку</button></section>';
+ $('#transfer').onclick=transferUI;$('#newTrip').onclick=()=>go('trip');
+ saved.forEach((s,i)=>{
+  $('#edit'+i).onclick=()=>pinUI(i);
+  $('[data-saved="'+i+'"]').onclick=()=>{
+   c=normalize({...s,date:today(),fixed:null});if(!plan(c,null).pick?.fits)c.date=newDate(today(),1);
+   online=null;save();go('trip')
+  }
+ })
+}
+window.poraBack=()=>{if(modal.open){close();return true}if(tab!=='trip'){go('trip');return true}return false};
+function boot(){
+ render();
+ if(token)syncOnce();else if(remote)pairUI();
+ let last=clock(today());
+ setInterval(()=>{let now=clock(today());if(now!==last){last=now;if(c.date<today()){c.date=today();c.fixed=null;save();render()}else refresh()}},5000)
+}
+boot();
+
+</script>
+</body>
+</html>
